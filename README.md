@@ -41,6 +41,7 @@ costs.
 | `related.bib`, `*.sty`, `*.bst` | bibliography and the supplied ICML 2027 style |
 | `LICENSE`, `NOTICE.md` | CC BY 4.0, and the material it does not cover |
 | `REVIEW_SCOPE.txt` | what the checks cover, what they do not, and the open author tasks |
+| `ARXIV_SUBMISSION.md` | every arXiv form field, the category and licence decisions, and the pre-flight checks |
 
 `paper.pdf` is 25 pages: the main text ends on page 8, the statements and the
 references both begin on page 8, and the appendices begin on page 12.
@@ -67,6 +68,12 @@ tectonic -X compile --keep-logs --keep-intermediates paper.tex
 `make` runs `latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex`
 instead, and Overleaf builds it with `paper.tex` selected. T1 font encoding is
 set explicitly so XeTeX and pdfLaTeX both give the intended Times text.
+
+Every delivered byte here was produced and checked with Tectonic (XeTeX). The
+pdfLaTeX path is not verified: no pdfLaTeX was available where this package was
+assembled. The sources carry nothing engine-specific, but line breaking is a
+font-metric computation, so a pdfLaTeX build may paginate differently. That
+matters for arXiv, which runs pdfLaTeX — see below.
 
 Build in a directory holding the delivered files and nothing else, and use
 `reproduce/clean_rebuild_check.py` to confirm that it still works that way: it
@@ -109,13 +116,22 @@ The tarball is the delivered set filtered to what a LaTeX run reads, taken from
 cannot be left out by being added in only one place. It holds 30 sources.
 `paper.pdf` is deliberately not among them: arXiv builds its own, and uploading
 one beside the sources is how a listing ends up serving a PDF the sources no
-longer produce. `paper.tex` guards `\pdfoutput=1` behind `\ifdefined\pdftexversion`,
-so arXiv compiles with pdfLaTeX and takes the figures as PDF, while a XeTeX build
-here is unaffected.
+longer produce.
+
+**Select the `pdflatex` processor when submitting.** The figures are PDF, so the
+DVI path (`latex`, `tex`) cannot include them. arXiv retired AutoTeX in April
+2025: Submission 1.5 compiles with exactly the processor chosen in the
+submission UI and no longer infers it from the source, and arXiv's current
+guidance is not to set `\pdfoutput` at all. Earlier revisions of this package
+set it; that advice now appears only on arXiv's Legacy Submission System page.
 
 Extracted into an empty directory and compiled with the same
 `SOURCE_DATE_EPOCH`, the tarball gives back the delivered `paper.pdf` byte for
-byte, so what arXiv builds from the upload is the document checked here.
+byte under Tectonic. It has not been built with pdfLaTeX, which is what arXiv
+will run, so check the page count on arXiv's own Preview step before announcing:
+a different pagination there is an engine difference, not a changed document.
+`ARXIV_SUBMISSION.md` lists every form field and the rest of the pre-flight
+checks.
 
 `LICENSE` is not in the upload, because the tarball holds compile inputs only;
 set the licence on arXiv's own submission form to CC BY 4.0 so the posting

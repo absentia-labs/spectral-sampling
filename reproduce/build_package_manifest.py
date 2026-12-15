@@ -62,6 +62,7 @@ def delivered():
         "paper.bbl", "paper.pdf", "related.bib", "README.md", "LICENSE",
         "NOTICE.md", "Makefile", "requirements.txt", "DATA_SHA256.json",
         "VALIDATION.json", "REVIEW_SCOPE.txt", ".gitignore",
+        "ARXIV_SUBMISSION.md",
     }
     for path in ROOT.rglob("*"):
         if not path.is_file():
