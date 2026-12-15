@@ -10,8 +10,8 @@
   "delivered_files": 79,
   "pdf": {
     "present": true,
-    "sha256": "c39cd48a75a69409b0266941eda1524e0aaeb38025fec3eb3d6020b5f8acf72c",
-    "bytes": 336249,
+    "sha256": "79ad2f1666fb52c633c0dea791ccb78fc2d3a2eb16aaac4a5aab1cf0da15c094",
+    "bytes": 336095,
     "title": "Unbiased Covariance, Biased Spectrum: Sampling in Spectral Regularization",
     "subject": "Preprint",
     "pages": "25",

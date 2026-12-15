@@ -92,7 +92,7 @@ step shows the sentence truncated at "95", replace `95%` with `95 percent`.
 ### Comments
 
 ```
-25 pages, 5 figures. Preprint. Source, evidence records and verification suite: https://github.com/absentia-labs/prigogine-llm/tree/fariborz/spectral-sampling-paper
+25 pages, 5 figures. Preprint. Source, evidence records and verification suite: https://github.com/absentia-labs/spectral-sampling
 ```
 
 arXiv asks for page and figure counts here and calls the field optional but
@@ -280,7 +280,9 @@ anything can be fixed.
 ## Ancillary files — optional
 
 `reproduce/build_arxiv_submission.py --with-ancillary` adds the verification
-suite and the locked records under `anc/`: 40 files, no `.tex`.
+suite and the locked records under `anc/`: 41 files, no `.tex` (arXiv rejects
+`.tex` there). It takes the tarball from 174,234 to 237,466 bytes — 63 kB, which
+is the whole cost of making the evidence outlive any repository.
 
 Worth knowing before choosing: ancillary files are *"stored with a particular
 version of an article and thus cannot be changed independently"*, are surfaced as
@@ -289,6 +291,9 @@ tarball — not a private side channel
 ([ancillary_files](https://info.arxiv.org/help/ancillary_files.html)). Full text
 placed there is not indexed in search.
 
-The plain tarball is the safer default, since the branch linked in Comments
-already serves all of it and can be corrected after the fact, which `anc/`
-cannot.
+The plain tarball is the safer default, since the repository linked in
+Comments already serves all of it and can be corrected after the fact, which
+`anc/` cannot. Weigh that against the repository being the thing that can
+disappear: `anc/` is the only copy that outlives it. At 0.9 MB this package is
+small enough that freezing it into v1 costs almost nothing, so prefer `anc/`
+here if you want the evidence to survive independently of GitHub.

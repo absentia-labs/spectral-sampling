@@ -16,6 +16,6 @@
     "sha256": "d0160e57f2814c65bbe5cf6ac2acfb001e4a3abc0b3061f16e00c5ce76823905"
   },
   "archive_digest_is_not_the_evidence": "The five file digests above are. The archive's own digest moves without its contents changing: this download differs from the one recorded on 2026-12-05 for the companion paper (52384a2a4f32e562755e44ced55a58f857f8706425f2f04904190f613531801e, 228248 bytes) because the zip was repacked, and it now carries a .DS_Store dated 2026-12-09 and __MACOSX entries. All five style files are byte-identical across both downloads, and their own timestamps inside the archive (2025-11-07, and 2026-10-30 for icml2027.sty and example_paper.tex) did not move.",
-  "independently_confirmed": "These five digests agree with data/ICML2027_STYLE_DIGESTS.json on branch fariborz/relational-guidance-paper, recorded from a separate download on 2026-12-05.",
+  "independently_confirmed": "These five digests agree with data/ICML2027_STYLE_DIGESTS.json in the companion paper's repository (https://github.com/absentia-labs/relational-distillation), recorded from a separate download on 2026-12-05.",
   "not_covered": "The kit may be revised before the deadline. Re-download it and re-run reproduce/check_styles.py before submitting anything to ICML. This record certifies the bytes, not that ICML 2027 is the right venue or that the style is current policy."
 }
