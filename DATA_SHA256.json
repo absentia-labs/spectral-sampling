@@ -1,0 +1,12 @@
+{
+  "source_archive": "Spectral_ICML_LaTeX.zip",
+  "scope": "Unchanged compact spectral-study evidence; does not supply model weights or per-row predictions.",
+  "files": {
+    "reproduce/data/m20d_batch_calibration.csv": "c7e1f5366ccaf0239eab48c1d2b164c660a3736b33bda5b355530f5f2f9b9514",
+    "reproduce/data/m20gh_checkpoint_calibration.csv": "7d0f5fb2076441d0862a136521698e6446ffc5b607b3f3ed67621ad99861038d",
+    "reproduce/data/m20i_paired_predictive.csv": "ecdb84a54420a33259901268cc2bc8f3aa765dd20e3e717cbd5fb0762b89fe78",
+    "reproduce/data/m20j_global_spectrum_5seed.csv": "544e1a8484033ef5f6829b32199cf20b9e8ae34f41d5f2a132f7b6de2cbfb087",
+    "reproduce/data/m20k_per_seed_test_metrics.csv": "14ec188da18a2999c9fc574bbad721f86133a9301a6c77fd23fe0576f340ff11",
+    "reproduce/data/m20k_test_summary.csv": "686ec0e74fc007910b49900e86931195542e28a167147c8e17781dccf6f7b05b"
+  }
+}

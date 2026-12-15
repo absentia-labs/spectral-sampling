@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "synthetic_plans": 36,
+  "enumerated_subsets": 3321,
+  "selected_batch_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+  ],
+  "strictly_smaller_batches_than_derivative_bound": 6,
+  "pointwise_log_modulus_checks": 3321,
+  "checks": [
+    "smallest certified integer",
+    "monotone exact variance",
+    "joint slope and root-loss event",
+    "constant and undefined windows",
+    "two-size extrapolation variance identity",
+    "independent closed-form threshold",
+    "sharper logarithmic modulus"
+  ],
+  "molecular_certificate_evaluated": false
+}

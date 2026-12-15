@@ -1,0 +1,10 @@
+{
+  "1.44": {
+    "global_loss_gain": 0.010233785692999237,
+    "straightness_fraction": 0.8642369174233832
+  },
+  "1.47": {
+    "global_loss_gain": 0.00938245164952204,
+    "straightness_fraction": 0.942655047024914
+  }
+}

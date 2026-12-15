@@ -1,0 +1,61 @@
+\section{Sampling and Spectral Estimation}
+\label{sec:math-theory}
+
+\subsection{Sampling Population and Spectral Objective}
+Let $h_1,\ldots,h_S\in\mathbb R^d$ be the representations of $S$ indexed molecular states at a fixed checkpoint. A state can contribute several supervision rows. Suppose a uniformly
+shuffled row batch contains $b$ of $N$ rows and state $i$ occurs $m_i$ times.
+Its inclusion probability after deduplication is
+\begin{equation}
+ q_i=1-\binom{N-m_i}{b}\big/\binom{N}{b}.
+ \label{eq:math-inclusion}
+\end{equation}
+The probability increases with multiplicity until it saturates. Deduplication
+limits a state to one contribution once selected, but its chance of selection
+still depends on how many indexed activity rows it contributes. Moreover, a centered covariance
+weights \emph{pairs} of included states. Appendix~\ref{app:math-sampling}
+gives the exact weights for a random number of distinct states. This is why
+simply substituting the individual $q_i$ as covariance weights gives the wrong
+finite-batch estimator in general.
+
+Freeze the $S$ training-state vectors before sampling. Let $C_U$ be their
+covariance, centered at their uniform mean and divided by $S-1$. For a
+fresh uniform size-$B$ state batch, $\mathbb E_I C_I=C_U$ exactly.
+Eigendecomposition, ordering and logarithms enter the next step. Consequently
+this matrix identity gives no unbiasedness guarantee for the fitted
+exponent. We can measure the distinction by recomputing the statistic under
+both designs at the same checkpoint.
+
+\paragraph{The spectral objective.}
+Let $W=\{5,\ldots,64\}$, $K=|W|$, $x_k=\log k$ and
+$y_k=\log(\lambda_k+\epsilon)$, using descending covariance eigenvalues.
+Write $\bar x,\bar y$ for window means and $v_x=K^{-1}\sum_{k\in W}(x_k-\bar x)^2$.
+The penalty with target $a$ fits a free intercept,
+\begin{equation}
+ D(a)=\min_{c\in\mathbb R}K^{-1}\sum_{k\in W}(y_k+a x_k-c)^2.
+ \label{eq:math-loss}
+\end{equation}
+Let $\widehat\alpha=\arg\min_a D(a)$ and $Q=D(\widehat\alpha)$.
+Orthogonality of the fitted residual to centered log-rank gives
+\begin{equation}
+ D(a)=Q+v_x(a-\widehat\alpha)^2.
+ \label{eq:math-objective-decomp}
+\end{equation}
+$Q$ measures the departure from a straight line after fitting both intercept
+and exponent. The second term measures the penalty for prescribing its
+slope. This distinction survives minibatching. For random $I$ write
+$\mu_B=\mathbb E_I\widehat\alpha_I$. Then
+\begin{align}
+ \mathbb E_I D_I(a)={}&\mathbb E_I Q_I+v_x\operatorname{Var}_I(\widehat\alpha_I)
+ \notag\\
+ &+v_x(a-\mu_B)^2 .
+ \label{eq:math-expected-loss}
+\end{align}
+The objective can fall through any of these three quantities. In particular,
+calibrating $a$ against $\mu_B$ at a baseline checkpoint does not fix the
+population slope after training. The difference $a-\widehat\alpha_U$ is the sum
+of the remaining batch-target discrepancy $a-\mu_B$ and the checkpoint-specific
+offset $\mu_B-\widehat\alpha_U$. Batch variability in
+Eq.~\eqref{eq:math-expected-loss} is at a fixed encoder. Across-seed
+variability refers to different trained encoders.
+
+\input{finite_theory}

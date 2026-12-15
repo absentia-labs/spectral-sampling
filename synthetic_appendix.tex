@@ -1,0 +1,56 @@
+\section{A Controlled Same-Covariance Sampling Experiment}
+\label{app:synthetic-sampling}
+We supplement the exact small-population checks with a synthetic illustration
+at $S=2{,}048$, $d=16$. All three populations have mean zero and exactly
+$C=\operatorname{diag}(j^{-1.44})_{j=1}^{16}$. For each axis $j$, allocate
+$n_j/2$ points at each of
+$\pm\sqrt{(S-1)\lambda_j/n_j}\,e_j$. The balanced population uses
+$n_j=128$. The rare-leading population uses $n_1=8$ and $n_j=136$
+elsewhere; the rare-tail population instead uses $n_{16}=8$.
+Indexed states can share an embedding, as in the exact construction.
+These axis populations isolate support allocation; they are not intended
+as realistic molecular feature distributions.
+
+We fix ranks 5--16, $\epsilon=10^{-6}$ and a sampling seed of 20261123.
+For each population and $B\in\{64,128,256,512,1024,1536\}$, we draw
+200 independent uniform subsets without replacement and recompute their
+sample-centered covariances. The $B=S$ endpoint is deterministic.
+The same population covariance and shifted full-state slope therefore
+serve as the reference for every design. Figure~\ref{fig:sampling-support}
+reports mean slope error and covariance mean squared error. Error bars
+on the slope are $1.96$ times its Monte Carlo standard error; they describe
+precision of these finite-population averages, not uncertainty over molecules
+or trained models.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\textwidth]{figures/sampling_support.pdf}
+\caption{Synthetic support allocation changes batch statistics while leaving
+the full covariance fixed. A: mean fitted-slope error, with Monte Carlo error
+bars over 200 fresh batches per nonfull size. B: exact Frobenius covariance
+variance from Eq.~\eqref{eq:variance-main} (lines) and means over sampled
+batches (open circles). The full-population endpoint has zero covariance
+error and is omitted from the logarithmic vertical axis in B.}
+\label{fig:sampling-support}
+\end{figure}
+
+At $B=512$, the mean slope errors are $+0.0304$, $+0.3989$, and
+$+0.3065$ for balanced, rare-leading and rare-tail support, respectively
+(Monte Carlo standard errors $0.0087$, $0.0701$, $0.0612$).
+The rare-tail population has slightly \emph{smaller} exact covariance
+variance than the balanced population at this size, $0.02540$ versus
+$0.02697$, despite its much larger slope error. The Frobenius second moment
+controls a sufficient error bound; it does not identify the sign or size
+of the nonlinear bias. How covariance fluctuations align with the fitted
+eigendirections also matters, as in Eq.~\eqref{eq:curv-main}.
+
+For an exponent tolerance $\eta=0.1$ and failure probability $\delta=0.05$,
+Corollary~\ref{cor:batch-size} certifies only $B=S$ in each population.
+Yet the observed slope RMSE at $B=1536$ is $0.0418$, $0.0409$ and
+$0.0784$, respectively. RMSE and a high-probability error guarantee are
+different criteria; the comparison nevertheless illustrates how conservative
+the general certificate can be. The experiment confirms neither sharp
+constants nor a practical neural-training batch size. It makes the gap
+between exact covariance control and a useful log-spectrum estimate visible.
+All settings, summaries and the figure generator are supplied in
+\texttt{reproduce/synthetic\_sampling\_study.py} and its JSON output.

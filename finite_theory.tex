@@ -1,0 +1,67 @@
+\subsection{Finite-Population Error and Nonlinear Bias}
+\label{sec:transfer}
+At a fixed checkpoint let $C=C_U$ and $V_B=\mathbb E_I\|C_I-C\|_F^2$. The expectation is over a fresh uniform set of $B$ states. A batch from an updating encoder can be dependent on the optimization history. For any covariance $G$, let $D_G(a)$ and $\widehat\alpha_G$ be the loss and fitted exponent in Eq.~\eqref{eq:math-loss} using a common log shift $\epsilon\ge0$. Here $W$ contains $K\ge2$ distinct ranks in the representation and $k_+=\max W$.
+
+\begin{theorem}[Finite-population transfer]\label{thm:transfer}
+Fix $S\ge4$ state vectors and $2\le B\le S$. Choose a failure probability $0<\delta<1$ and set
+\[
+ t=\sqrt{V_B/\delta},\qquad \tau=\lambda_{k_+}(C)+\epsilon.
+\]
+Write $\ell(r)=-\log(1-r)$ for $0\le r<1$. If $t<\tau$, with probability at least $1-\delta$,
+\begin{align}
+ |\widehat\alpha_{C_I}-\widehat\alpha_C|
+ &\le \frac{\ell(t/\tau)}{\sqrt{K v_x}},\label{eq:transfer-slope}\\
+ |\sqrt{D_{C_I}(a)}-\sqrt{D_C(a)}|
+ &\le \frac{\ell(t/\tau)}{\sqrt K} \quad\text{for all }a.\label{eq:transfer-loss}
+\end{align}
+For $\epsilon>0$, every batch size also satisfies
+\begin{equation}
+ \sqrt{D_C(a)}\le \sqrt{\mathbb E_I D_{C_I}(a)}
+                  +\frac{\sqrt{V_B}}{\epsilon\sqrt K}.
+ \label{eq:transfer-expect}
+\end{equation}
+\end{theorem}
+
+The relevant scale is the smallest shifted eigenvalue in the \emph{fitted window}. A nearly singular covariance outside that window is permitted. The local bound requires no separation between adjacent eigenvalues. For $\epsilon=0$, the window statistic is defined on the stated event because its selected eigenvalues are positive. It specializes a finite-population second moment and the ordered-eigenvalue perturbation inequality \citep{hoffman1953variation} using the logarithm's modulus of continuity. Since $\ell(r)\le r/(1-r)$, it sharpens the direct derivative bound. The noise level has an exact formula,
+\begin{align}
+ V_B={}&\frac{4(S-B)}{B(S-1)}\nu_1\nonumber\\
+ &+\frac{(S-B)(S-B-1)}{\binom{B}{2}(S-2)(S-3)}\nu_2 .
+ \label{eq:variance-main}
+\end{align}
+Here $\nu_1$ measures the variation of the mean pairwise covariance contribution incident on each state, with the finite-population scaling in Eq.~\eqref{eq:projection-pair}. The term $\nu_2$ measures the residual variation among pairs. Appendix~\ref{app:finite-proof} shows that a full covariance and one radial fourth moment suffice to compute both. Computing those quantities requires a pass over the state population and characterizes the variation of future batches at that checkpoint. The $1/\epsilon$ bound can be loose for the trainer's $10^{-6}$ shift. The compact molecular archive lacks the fourth moment and window floor required to evaluate the local bound at the original checkpoints.
+
+\begin{corollary}[A sufficient spectral batch size]\label{cor:batch-size}
+Under Theorem~\ref{thm:transfer}, suppose $\tau>0$. For a desired exponent error $\eta>0$, any $B$ satisfying
+\begin{equation}
+ V_B\le \delta\tau^2
+ \left(1-e^{-\eta\sqrt{K v_x}}\right)^2
+ \label{eq:batch-size}
+\end{equation}
+ensures $\Pr(|\widehat\alpha_{C_I}-\widehat\alpha_C|\le\eta)\ge1-\delta$.
+\end{corollary}
+Solving Eq.~\eqref{eq:transfer-slope} for $t/\tau$ proves the claim. Both coefficients in Eq.~\eqref{eq:variance-main} are nonincreasing in $B$ and vanish at $B=S$. Thus a search over integer sizes gives the smallest \emph{certified} batch, which can be much larger than a useful empirical batch. Appendix~\ref{app:batch-planning} supplies the simultaneous loss criterion and a checked implementation. This is an estimation certificate for a fixed state array, not a convergence or potency guarantee.
+The controlled same-covariance study in Appendix~\ref{app:synthetic-sampling}
+illustrates its conservativeness and the effect of state support.
+
+\begin{theorem}[Opposite slope biases at the same covariance]\label{thm:opposite}
+Two six-state populations have exactly $C=\operatorname{diag}(4,1)$ and the same full-state exponent $2$ on ranks 1 and 2. Under uniform five-state sampling their expected exponents are $1.902406$ and $2.097594$, with unshifted, positive eigenvalues in every batch. The sign reversal can also occur for an exact power-law population spectrum on the study's ranks 5--64.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\columnwidth]{figures/bias_example.pdf}
+\caption{Two populations with the same covariance and full-state slope 2. Each panel shows six indexed state embeddings on two coordinate axes, with repeated locations shown as squares. Omitting a uniformly chosen state gives a flatter mean slope in A and a steeper one in B. Both axes use identical scales across the panels.}
+\label{fig:bias-example}
+\end{figure}
+\noindent\emph{Construction.}
+Place $n_j/2$ states at each of $\pm\sqrt{5\lambda_j/n_j}\,e_j$ on axis $j$. Use counts $(2,4)$ for the first population and $(4,2)$ for the second (Figure~\ref{fig:bias-example}). A uniformly omitted state reduces the centered sum of squares along its own axis by a factor $1-6/(5n_j)$. The full eigenvalues are identical, but the expected log eigenvalue ratio depends on which axis has fewer supporting states. Appendix~\ref{app:sign-proof} proves the result for both windows. Even an exact full-state spectrum therefore cannot determine the sign of a minibatch correction. Measuring the offset at a reference checkpoint, as in our calibration study, is a substantive part of specifying the training objective.
+
+\paragraph{A local explanation for the bias.}
+For a checkpoint with simple eigenvalues on $W$, interpolate from $C$ to a batch by $C(t)=C+t(C_I-C)$ and define $F_B(t)=\mathbb E_I\widehat\alpha_{C(t)}$. Unbiased covariance gives $F'_B(0)=0$. The leading local term is second order. It includes variation in the batch covariance projected onto each population eigendirection and mixing between direction pairs weighted by inverse eigengaps. Let $w_k=(x_k-\bar x)/(Kv_x)$, $s_k=\lambda_k+\epsilon$ and $M_{jk}=\mathbb E_I[(u_j^\top(C_I-C)u_k)^2]$ in an eigenbasis of $C$. The signed coefficient is
+\begin{align}
+ \tfrac12 F_B''(0)=\sum_{k\in W}w_k\!\left[
+ \frac{M_{kk}}{2s_k^2}
+ -\sum_{j\ne k}\frac{M_{jk}}{s_k(\lambda_k-\lambda_j)}\right]\!.
+ \label{eq:curv-main}
+\end{align}
+Each $M_{jk}$ has the two batch-size coefficients of Eq.~\eqref{eq:variance-main}. The first is proportional to $1/B-1/S$. Proposition~\ref{prop:curvature} bounds the error of this quadratic approximation under an explicit separation condition. This is the motivation for the two-size diagnostic below.

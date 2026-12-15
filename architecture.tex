@@ -1,0 +1,42 @@
+\section{Molecular Case Study}
+\label{arch:sec}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/method.pdf}
+\caption{Two sampling units share a molecular representation. Each state passes through the same conformer projection and pooling operation. Target and endpoint information enter the activity readout. The spectral branch uses one vector per sampled state. Full-state geometry is evaluated on the training library; potency is evaluated on held-out activity rows.}
+\label{fig:workflow}
+\end{figure*}
+
+Figure~\ref{fig:workflow} summarizes the shared representation and two training streams.
+
+\paragraph{Representation and prediction.}
+Each indexed regression row $j$ associates a molecular state $i(j)$ with a protein target $t_j$, an endpoint $e_j\in\{K_i,K_d\}$ and a potency label $y_j$. For these measurements the pChEMBL value is $-\log_{10}(K / 1\,\mathrm{mol\,L}^{-1})$, where $K$ is the reported inhibition or dissociation constant. One pChEMBL unit corresponds to a tenfold difference in that constant. A state can occur under several target--endpoint contexts. All such rows share one state vector. For each state $i$, the frozen 164M-parameter Uni-Mol2 model \citep{ji2024unimol} supplies a cached vector $u_{ik}\in\mathbb R^{768}$ for each of up to six selected low-energy conformers. A shared trainable projection and a masked mean produce the molecular representation
+\begin{align}
+ z_{ik}&=\mathrm{LN}_{2}\!\left(\mathrm{GELU}\!\left(W_{\mathrm p}\,\mathrm{LN}_{1}(u_{ik})+b\right)\right),\nonumber\\
+ h_i&=\frac{1}{n_i}\sum_{k=1}^{6}m_{ik}z_{ik}\in\mathbb R^{256}.
+ \label{arch:latent}
+\end{align}
+Here $m_{ik}$ indicates a retained conformer, $n_i=\sum_k m_{ik}\geq1$ counts those conformers and $W_{\mathrm p}$ has shape $256\times768$. Pooling after the nonlinearity lets each conformer contribute its projected features, with equal total weight for each state in the subsequent spectral calculation. Target and endpoint enter downstream. We concatenate $h_{i(j)}$, a learned 64-dimensional target embedding and an 8-dimensional endpoint embedding into $c_j\in\mathbb R^{328}$. A layer-normalized MLP maps $328\to256\to128\to1$, with GELU in both hidden layers and dropout after the first. Its scalar output is $\hat y_j$. Thus two targets can have different predictions for exactly the same $h_i$.
+
+\paragraph{Study population.}
+The data join ChEMBL37 potency measurements to ChEMBL3D conformers. Across-assay labels for a given state, molecule identifier, target, and endpoint are collapsed by their median. A scaffold-grouped partition keeps all conformers of a state together, yielding 40,601 training, 4,700 validation and 5,131 held-out states. These contribute 77,468, 9,041 and 10,362 indexed prediction rows, respectively. A molecular state is the unit of the covariance. Its repeated target--endpoint observations remain distinct in the prediction loss. Appendix~\ref{arch:appendix} gives the scaffold keys, support rules and cache specification.
+
+\paragraph{Two samples per update.}
+The supervised branch shuffles 77,468 training rows and takes batches $J$ of up to 256. The spectral branch separately shuffles the $S=40{,}601$ unique training states and takes successive full blocks $I$ of $B=1{,}024$, discarding the incomplete tail before reshuffling. Each block is marginally uniform among size-$B$ subsets. Blocks in the same permutation are disjoint, so they are not independent; after earlier updates, the next block need not be uniform conditional on the current encoder. The two branches share the projection parameters $\theta$. If $H_I\in\mathbb R^{B\times256}$ stacks their molecular vectors and $P_B=\mathrm{Id}_B-\mathbf1\mathbf1^\top/B$ centers its rows, the branch uses
+\begin{equation}
+ C_I=(P_B H_I)^\top(P_B H_I)/(B-1).
+ \label{arch:cov}
+\end{equation}
+The activity branch therefore retains the measurement frequencies of the regression problem, while the spectral sampler gives every state the same chance of contributing to each covariance estimate. Each state contributes one projected-and-pooled representation whether it has one recorded measurement or many.
+
+Let $L_{\mathrm{spec}}(C_I)$ denote the centered log-eigenvalue loss of Eq.~\eqref{eq:math-loss}. It fits a line with prescribed slope $-1.47$ and free intercept to ranks 5 through 64 of $C_I$, using $\epsilon=10^{-6}$. Offline full-state diagnostics instead use unshifted positive eigenvalues in float64. The value 1.47 comes from baseline-checkpoint calibration (Section~\ref{sec:two-size}), not from evidence of an optimal potency exponent. Writing $\psi$ for the context embeddings and prediction head, training at epoch $q$ minimizes the sampled loss
+\begin{equation}
+ \frac{1}{|J|}\sum_{j\in J}(\hat y_j-y_j)^2
+       +s_q\,\beta\, L_{\mathrm{spec}}(C_I).
+ \label{arch:objective}
+\end{equation}
+Supervision updates $(\theta,\psi)$. The spectral gradient reaches $\theta$ through the eigenspectrum, covariance and conformer mean. Its direct gradient with respect to $\psi$ is zero. The optimizer clips the combined gradient, so its scaling can still change a head update. Consequently, the intervention adds training computation but zero learned parameters. At inference, a single state, target and endpoint suffice for a prediction. Algorithm~\ref{alg:training} specifies the two-stream update and evaluation boundary.
+
+\paragraph{Matched comparison.}
+Both arms train for 30 epochs with AdamW. The comparator sets $\beta=0$. The selected treatment uses $\beta=1$ and zero effective-rank penalty. Epochs 1--5 use $s_q=0$. The schedule then rises in increments of 0.2 and reaches one at epoch 10. An isolated random-number stream serves the spectral branch. Zero-weight and warmup checks in the training record locate the onset of the intervention at epoch six (Appendix~\ref{arch:appendix}). For the main comparison, both arms use the same five seed values, scaffold split, architecture and primary-validation-RMSE checkpoint criterion (Appendix~\ref{arch:appendix}).

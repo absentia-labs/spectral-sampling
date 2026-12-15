@@ -1,0 +1,57 @@
+{
+  "analysis": "Retrospective leave-one-seed-out influence; reg. minus baseline",
+  "input_precision": "six decimal places",
+  "primary_inference": "Five-pair predeclared cohort result is unchanged",
+  "five_pair_mean_rmse_change": {
+    "primary": -0.004988999999999977,
+    "strict": -0.0047385999999999704,
+    "all": 0.0018339999999999802
+  },
+  "omissions": [
+    {
+      "omitted_seed": 11,
+      "retained_pairs": 4,
+      "mean_rmse_change": {
+        "primary": -0.003969499999999987,
+        "strict": -0.003916999999999976,
+        "all": 0.0022322499999999634
+      }
+    },
+    {
+      "omitted_seed": 23,
+      "retained_pairs": 4,
+      "mean_rmse_change": {
+        "primary": -0.003480749999999977,
+        "strict": -0.0033044999999999602,
+        "all": 0.0018559999999999965
+      }
+    },
+    {
+      "omitted_seed": 37,
+      "retained_pairs": 4,
+      "mean_rmse_change": {
+        "primary": -0.006139999999999951,
+        "strict": -0.007052749999999969,
+        "all": 0.002507499999999996
+      }
+    },
+    {
+      "omitted_seed": 53,
+      "retained_pairs": 4,
+      "mean_rmse_change": {
+        "primary": -0.004840749999999977,
+        "strict": -0.004763499999999976,
+        "all": 0.0033484999999999765
+      }
+    },
+    {
+      "omitted_seed": 101,
+      "retained_pairs": 4,
+      "mean_rmse_change": {
+        "primary": -0.006513999999999992,
+        "strict": -0.004655249999999972,
+        "all": -0.0007742500000000319
+      }
+    }
+  ]
+}

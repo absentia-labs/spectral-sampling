@@ -1,0 +1,85 @@
+REVIEW SCOPE
+
+What the delivered checks cover, and what they do not. VALIDATION.json records
+the result of each; this file says what a passing result means.
+
+
+COVERED
+
+Read the manuscript, its proofs and the scripts in reproduce/, and recomputed
+every numerical claim they support: the finite-population identities, the exact
+small-population enumeration, the batch-planning arithmetic, the synthetic
+same-covariance study and the seed-level statistics.
+
+Reconciled the method description against the training code at the frozen
+commit, not against the manuscript's own earlier description of it. Algorithm 1
+previously gated the spectral block on a nonzero weight; the executed trainer
+draws a block on every activity batch, warmup included, which leaves warmup
+gradients unchanged but advances the sampler permutation. Algorithm 1 and the
+implementation appendix now state what the code does. The appendix numerics
+reconciled in the same pass are the training-side dtype, the sampler seed
+offset, the two-stage label median, the reach of weight decay, and the size of
+the final activity batch.
+
+Re-derived every numeral in the prose from the delivered records. Of 767
+numerals, 761 are recomputed from reproduce/data/ and the delivered JSON
+analyses under stated conventions; the remaining 6 are transcribed from the
+experiment log for pilot configurations this package does not deliver, and
+audit_prose_numbers.py names each one and its source.
+
+Verified every citation resolves, corrected seven bibliography entries against
+publisher records and added the ChEMBL3D conformer deposit, whose metadata came
+from the DataCite record for its DOI.
+
+Pinned the delivered set: MANIFEST_SHA256.json carries a digest per file,
+BUILD_VERIFICATION.json records the PDF's digest, page count and the page each
+part begins on, and both are derived from one definition of the set by
+build_package_manifest.py. clean_rebuild_check.py rebuilds the PDF in an empty
+directory from the delivered files alone and compares the result.
+
+Preserved all six M20 CSVs byte for byte; DATA_SHA256.json pins them. Four of
+the six are byte-identical to the copies in the experiment repository. The two
+calibration CSVs (m20d_batch_calibration.csv, m20gh_checkpoint_calibration.csv)
+have no counterpart there, which is the same gap as the missing calibration code
+noted below.
+
+
+NOT COVERED
+
+No neural training was run. This package does not reproduce the experiments; it
+rechecks the arithmetic, the identities and the controls built on their recorded
+output. It does not re-evaluate from row-level test predictions, reconstruct the
+split boundaries, or audit the backbone's pretraining exposure. Digests show
+internal consistency; they are not evidence of chronology, and the pre-test
+freeze rests on the recorded manifest and commit, not on an independent check
+against the historical checkpoints.
+
+The exact-enumeration and synthetic results are proofs of the estimator's
+behaviour on constructed populations, not evidence about molecular data.
+
+Open author tasks, none of which the delivered checks can close:
+
+- The bundled ICML 2027 style files are not certified. icml2027.sty declares a
+  version date later than this package and the official kit was not retrievable
+  while it was assembled. NOTICE.md records this. Rebuild against the official
+  kit before any ICML submission.
+- The experiment repository holds the frozen trainer but no launch script for
+  the M20 runs, so the paper's settings are documented by the experiment log
+  rather than by a committed invocation. Several argparse defaults in the
+  trainer differ from the method as described (spectral weight, warmup and ramp
+  epochs, sampling mode, modality), so the defaults are not the configuration
+  that was run.
+- The M20D, M20G and M20H calibration code and the test-scoring script are not
+  present in the checkout, and neither are the two calibration CSVs; those
+  outputs are delivered here and nowhere else.
+- A comprehensive novelty search is not claimed.
+
+Targeted external checks:
+- ICML 2027 Call for Papers (main-paper length, anonymity, disclosure guidance):
+  https://icml.cc/Conferences/2027/CallForPapers
+- Nassar et al. (2020), primary paper: regularizer and cached-eigenbasis
+  distinction:
+  https://papers.neurips.cc/paper_files/paper/2020/file/44bf89b63173d40fb39f9842e308b3f9-Paper.pdf
+- Garrido et al. (2023), official PMLR record and bibliographic metadata:
+  https://proceedings.mlr.press/v202/garrido23a.html
+- ChEMBL3D conformer deposit, DataCite metadata for 10.1184/R1/31428449.

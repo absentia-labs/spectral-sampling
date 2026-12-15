@@ -1,0 +1,8 @@
+\paragraph{Which part of the potency error changed?}
+On a fixed cohort write $s_y,s_p$ for the empirical standard deviations of labels and predictions, $r$ for their Pearson correlation, and $\bar y,\bar p$ for their means. The squared error has the exact decomposition \citep{murphy1988skill}
+\begin{align}
+ \mathrm{MSE}={}&\underbrace{s_y^2(1-r^2)}_{\text{best affine residual}}\nonumber\\
+ &+\underbrace{(\bar p-\bar y)^2+(s_p-rs_y)^2}_{\text{penalty for prediction level and scale}} .
+ \label{eq:potency-affine}
+\end{align}
+The first term is the residual after the best affine fit of labels to these predictions. On primary rows it falls in all five pairs, by $0.01053$ squared pChEMBL on average. The level-and-scale penalty rises by $0.00158$, partly offsetting that gain. Across all rows both contributions rise, by $0.00032$ and $0.00318$. This identifies which part of the observed MSE changed without altering the forecasts used for the locked test. Table~\ref{tab:potency-affine} gives the paired accounting for each cohort.

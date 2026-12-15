@@ -1,0 +1,103 @@
+{
+  "sampling_checks": {
+    "unique_batches_enumerated": 15,
+    "finite_example_batch_minus_global_slope": 0.7612269201850067
+  },
+  "analytic_checks": {
+    "gradient_directional_error": 3.246469759687898e-11,
+    "label_example_risks": [
+      0.0,
+      1.0
+    ]
+  },
+  "checkpoint_reconstruction": {
+    "population_reference": 1.44,
+    "log_rank_variance": 0.4278301308803288,
+    "per_arm_means": {
+      "b0": {
+        "residual": 0.009704329255915637,
+        "slope_mismatch": 0.0015987670615924213,
+        "total": 0.011303096317508057
+      },
+      "clean": {
+        "residual": 0.0008599138550264559,
+        "slope_mismatch": 0.00020939676948236708,
+        "total": 0.0010693106245088229
+      }
+    },
+    "residual_fraction_of_mean_drop": 0.8642369174233834,
+    "seed53_reconstructed_global_loss": 0.0028181133204733004,
+    "per_checkpoint": [
+      {
+        "seed": 11,
+        "method": "b0",
+        "residual": 0.01796850376993013,
+        "slope_mismatch": 0.002225147045174293,
+        "total": 0.020193650815104422
+      },
+      {
+        "seed": 23,
+        "method": "b0",
+        "residual": 0.005944119742030703,
+        "slope_mismatch": 0.0007508519118837146,
+        "total": 0.0066949716539144175
+      },
+      {
+        "seed": 37,
+        "method": "b0",
+        "residual": 0.005722713339203007,
+        "slope_mismatch": 0.003998358761058293,
+        "total": 0.0097210721002613
+      },
+      {
+        "seed": 53,
+        "method": "b0",
+        "residual": 0.01039242316280968,
+        "slope_mismatch": 2.4622483970726814e-06,
+        "total": 0.010394885411206752
+      },
+      {
+        "seed": 101,
+        "method": "b0",
+        "residual": 0.008493886265604664,
+        "slope_mismatch": 0.001017015341448732,
+        "total": 0.009510901607053396
+      },
+      {
+        "seed": 11,
+        "method": "clean",
+        "residual": 0.000869301482462723,
+        "slope_mismatch": 0.00011924610826510978,
+        "total": 0.0009885475907278327
+      },
+      {
+        "seed": 23,
+        "method": "clean",
+        "residual": 0.0010868348439137439,
+        "slope_mismatch": 9.297885231989256e-05,
+        "total": 0.0011798136962336363
+      },
+      {
+        "seed": 37,
+        "method": "clean",
+        "residual": 0.0007209552438697896,
+        "slope_mismatch": 0.0002870370550087102,
+        "total": 0.0010079922988784997
+      },
+      {
+        "seed": 53,
+        "method": "clean",
+        "residual": 0.0010565638757552634,
+        "slope_mismatch": 0.0004994420020184524,
+        "total": 0.0015560058777737158
+      },
+      {
+        "seed": 101,
+        "method": "clean",
+        "residual": 0.0005659138291307594,
+        "slope_mismatch": 4.827982979967067e-05,
+        "total": 0.00061419365893043
+      }
+    ]
+  }
+}

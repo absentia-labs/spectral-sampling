@@ -1,0 +1,143 @@
+\section{Technical Positioning and Literature Comparison}
+\label{app:literature}
+The paper connects three questions: which population defines a representation
+covariance, how accurately a sampled spectral statistic estimates its
+finite-population counterpart, and whether changing that statistic improves
+prediction. Keeping these questions separate also clarifies the relation to
+existing methods. Table~\ref{tab:related-map} compares the relevant mathematical
+objects; it is a conceptual comparison, not a new empirical benchmark.
+
+\begin{table}[ht]
+\caption{Closest lines of work and the distinction relevant to this study.
+No performance ranking is implied.}
+\label{tab:related-map}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
+\toprule
+Line of work & Object or objective & Relation to this paper\\
+\midrule
+Activation power-law penalty \citep{nassar2020robustness}
+& Relative eigenvalue deviations from an anchored decay curve.
+& Different loss and batch estimator; the shared premise is explicit control of activation covariance.\\[3pt]
+$\alpha$-ReQ; RankMe \citep{agrawal2022alphareq,garrido2023rankme}
+& Decay-based or singular-value-entropy representation assessment.
+& Diagnostic quality and regularization efficacy are different claims; we evaluate both geometry and potency.\\[3pt]
+Whitening; Barlow Twins; VICReg \citep{ermolov2021whitening,zbontar2021barlow,bardes2022vicreg}
+& Whitening, cross-view correlation, or coordinate variance and covariance.
+& The present loss prescribes middle-rank anisotropy and uses single pooled states without augmented-view matching.\\[3pt]
+Finite-population projection \citep{bloznelis2001orthogonal}
+& Orthogonal components of statistics sampled without replacement.
+& We specialize the second-order projection to covariance and propagate its exact variance through a log-spectrum functional.\\[3pt]
+Kernel generalization \citep{bordelon2020spectrum,canatar2021alignment}
+& Kernel eigenvalues together with target-eigenfunction alignment.
+& Supports evaluating labels separately; our nonlinear trained head is not covered by those kernel learning-curve formulas.\\[3pt]
+Molecular evaluation \citep{wallach2018memorization,avdiunina2025evaluation,ash2025comparison}
+& Structural redundancy, split design, and meaningful method comparisons.
+& One locked scaffold partition supports a conditional paired-seed result, not an unrestricted molecular-performance claim.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Closest Explicit Spectral Regularizer}
+\citet{nassar2020robustness} penalize relative eigenvalue deviations from a
+power-law curve, with an additional one-sided term and its scale anchored at a
+chosen rank. Their implementation caches a full-data eigenbasis each epoch and
+uses batch covariance projected onto it. Our implementation instead differentiates
+the free-intercept log loss on each batch's sorted eigenvalues:
+\[
+ D_{C_I}(a)=K^{-1}\left\|P_W\bigl(\log(\lambda_W(C_I)+\epsilon)
+                    +a\log W\bigr)\right\|_2^2,\qquad
+ P_W=\mathrm{Id}-K^{-1}\mathbf1\mathbf1^\top .
+\]
+The present study's added analysis concerns repeated-state sampling and
+finite-population slope error. The molecular results compare our implemented
+objective with its zero-weight counterpart; they do not compare performance
+against the earlier implementation.
+
+\subsection{Entropy Rank, Spectral Slope, and Whitening}
+For a nonzero centered state matrix $H_c$, write its singular values as $\sigma_j$.
+One useful way to distinguish entropy conventions is
+\begin{equation}
+ p_j^{(q)}=\frac{\sigma_j^q}{\sum_\ell\sigma_\ell^q},
+ \qquad r_q(H_c)=\exp\!\left(-\sum_jp_j^{(q)}\log p_j^{(q)}\right).
+ \label{eq:entropy-conventions}
+\end{equation}
+The singular-value definition of effective rank \citep{roy2007effective} and
+the unsmoothed RankMe functional \citep{garrido2023rankme} use $q=1$ on their
+input matrix. Our reported entropy rank uses covariance eigenvalues, hence
+$q=2$ on $H_c$. Centering and numerical offsets must also match before
+comparing implementations. For singular values $(3,1)$, the two weights are
+$(3/4,1/4)$ and $(9/10,1/10)$, giving ranks approximately $1.755$ and $1.384$.
+These values describe the same singular spectrum under different conventions.
+Trace-to-operator-norm intrinsic dimensions in covariance concentration are
+another convention, distinct from entropy rank \citep{koltchinskii2017concentration}.
+
+A whitening transform targets an identity covariance on its supported subspace
+\citep{ermolov2021whitening}. Barlow Twins targets identity cross-correlation
+between paired views \citep{zbontar2021barlow}. VICReg separately combines
+view agreement, a lower variance threshold, and an off-diagonal covariance
+penalty \citep{bardes2022vicreg}. Our $a>0$ target intentionally retains
+unequal middle-rank variances. Since $W$ omits both leading and sufficiently
+small modes, neither full rank nor a small leading share follows from low
+$D(a)$. The counterexamples in Appendix~\ref{app:math-risk} state this
+limitation without relying on a particular collapse mechanism.
+
+\subsection{Interpreting a Fitted Power Law}
+Here $\widehat\alpha$ is a deterministic functional of 60 ordered, shifted
+eigenvalues. A small residual $Q$ describes that segment of that matrix.
+It does not establish a distributional tail law for independently sampled
+observations, the separate inferential problem considered by
+\citet{clauset2009power}. A fitted line also does not show that the leading
+modes or the omitted tail have the same decay. Heavy-tail studies of neural
+\emph{weight} matrices concern learned parameters rather than the covariance
+of sampled molecular activations \citep{martin2021implicit}. Spectral object,
+centering, sampling distribution, shift and fitting ranks therefore accompany
+every reported exponent here.
+
+Similarly, label-free assessment papers provide evidence for particular
+representation families and evaluation settings
+\citep{agrawal2022alphareq,garrido2023rankme,arputharaj2026comparative}.
+They do not identify a universally optimal potency exponent.
+The exact equal-feature-law risk construction in Appendix~\ref{app:math-risk}
+formalizes why a marginal representation distribution alone cannot identify
+its association with an unobserved label.
+
+\subsection{Finite-Library Analysis and Related Concentration Results}
+Classical random-matrix limits describe sample eigenvalue distributions under
+specified stochastic models \citep{marchenko1967distribution}. Our population
+is a fixed, possibly highly non-Gaussian collection of molecular vectors; the
+randomness is the selected subset. Sampling without replacement has dedicated
+scalar inequalities \citep{serfling1974probability,bardenet2015concentration}
+and matrix concentration results \citep{gross2010note}. Matrix tail bounds
+for sums \citep{tropp2012user} and covariance-operator concentration
+\citep{koltchinskii2017concentration} are useful context, but centering a batch
+creates a pair statistic. Treating all its overlapping pair contributions as
+independent would be invalid.
+
+The route here is deliberately direct: use orthogonal finite-population
+projection \citep{bloznelis2001orthogonal} to calculate
+$\mathbb E\|C_I-C\|_F^2$ exactly, use Markov's inequality to obtain a radius,
+and transfer that radius to the ordered log-spectrum using
+\citet{hoffman1953variation}. This produces a sufficient certificate that may
+be conservative. It is not claimed to improve the tail dependence of
+existing concentration bounds. The two-population example supplies a
+different result: even fixing $C$ leaves the sign of the nonlinear slope bias
+undetermined. The local expansion identifies which fourth-order information
+enters that sign.
+
+\subsection{Attribution and Scope of the Technical Contribution}
+The covariance unbiasedness under uniform sampling, least-squares
+orthogonality, inverse-inclusion weighting, eigenvalue perturbation,
+and bias-canceling extrapolation use established ideas
+\citep{horvitz1952sampling,hoeffding1948class,bloznelis2001orthogonal,
+hoffman1953variation,richardson1927deferred,quenouille1956notes,tao2012topics}.
+The contribution developed here is their explicit specialization and
+connection: an exactly computable finite-state covariance variance; its
+window-specific slope and loss guarantee; an opposite-bias construction at
+fixed covariance; a signed local coefficient with remainder; and the exact
+residual after two-size cancellation. The batch-planning corollary is a direct
+operational consequence of the guarantee. The molecular experiment tests
+geometric control and predictive error under this sampling-aware setup.
+Neither the classical identities nor a universal predictive benefit is
+claimed as a new result.

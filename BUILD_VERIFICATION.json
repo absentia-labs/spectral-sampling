@@ -1,0 +1,22 @@
+{
+  "what": "Digests of every delivered file, and what the delivered PDF is.",
+  "generator": "reproduce/build_package_manifest.py",
+  "author_only_not_delivered": [
+    "FINAL_REVISION_NOTES.md",
+    "LITERATURE_REVIEW.md",
+    "REVISION_NOTES.md",
+    "SOURCE_MANIFEST_SHA256.json"
+  ],
+  "delivered_files": 76,
+  "pdf": {
+    "present": true,
+    "sha256": "5a51ab4627e7095df0358f6ec5aa198bb1f76c72975e2ebda6b134c152f42847",
+    "bytes": 336245,
+    "title": "Sampling-Aware Spectral Regularization: Theory and a Molecular Case Study",
+    "subject": "Preprint",
+    "pages": "25",
+    "statements_begin": 8,
+    "references_begin": 8,
+    "appendices_begin": 12
+  }
+}

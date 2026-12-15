@@ -1,0 +1,147 @@
+\section{Derivations for Finite-State Spectral Regularization}
+\label{app:math-analysis}
+
+\subsection{Inclusion Weights and Covariance}
+\label{app:math-sampling}
+In Eq.~\eqref{eq:math-inclusion} we use $\binom{u}{b}=0$ when $u<b$.
+The numerator counts batches avoiding the $m_i$ rows of state $i$.
+Exchanging one other-state row for a row of state $i$ can only increase
+its inclusion probability, strictly when a batch can avoid the state
+before the exchange. If $A$ is the distinct-state set of a row batch,
+let $T=|A|$ and $M_{ij}=(h_i-h_j)(h_i-h_j)^\top$. For $T\ge2$, expansion
+around the sample mean gives
+\begin{equation}
+ C_A=\frac{1}{T(T-1)}\sum_{i<j}\mathbf 1_{\{i,j\in A\}} M_{ij}.
+ \label{eq:math-pair}
+\end{equation}
+Thus the coefficient of $M_{ij}$ in the conditional expected covariance is
+$\mathbb E[\mathbf 1_{\{i,j\in A\}}/(T(T-1))\mid T\ge2]$. Marginal
+inclusion probabilities alone cannot supply this joint, size-weighted
+quantity. For example, suppose three states have multiplicities $(2,1,1)$
+and $b=2$. Conditional on obtaining two distinct states, the three unordered
+pairs have probabilities $(2/5,2/5,1/5)$. A uniform two-state draw gives
+each pair probability $1/3$.
+
+For a sample of $B\ge2$ states drawn uniformly without replacement from
+$S\ge B$ states, the denominator in Eq.~\eqref{eq:math-pair} is fixed at
+$B(B-1)$ and pair inclusion is $B(B-1)/(S(S-1))$. Hence
+\begin{equation}
+ \mathbb E_I C_I=\frac{1}{S(S-1)}\sum_{i<j} M_{ij}=C_U.
+ \label{eq:math-unbiased}
+\end{equation}
+This identity holds conditional on fixed state vectors. If representation
+evaluation itself is randomized, conditioning or averaging over that
+randomness must be specified separately. The trainer uses disjoint blocks
+of a random permutation before reshuffling. Each complete block is marginally
+uniform. Conditioning on previous blocks changes the distribution of the
+next block, and the projection changes during training. The frozen-vector
+calculation does not imply conditional unbiasedness at each optimization
+step. The identity concerns the ordinary
+finite-population covariance and requires the displayed $S-1$ normalization.
+
+\input{finite_proofs}
+
+\subsection{Log-Rank Loss, Reconstruction and Gradients}
+\label{app:math-reconstruct}
+Let $x^c_k=x_k-\bar x$ and $y^c_k=y_k-\bar y$. Minimization over the
+intercept gives $D(a)=K^{-1}\|y^c+a x^c\|_2^2$. Because $W$ contains
+distinct ranks, $v_x>0$ and $\widehat\alpha=-\langle x^c,y^c\rangle/
+\|x^c\|_2^2$ is unique. Define $r=y^c+\widehat\alpha x^c$. The normal
+equation $\langle x^c,r\rangle=0$ proves
+Eq.~\eqref{eq:math-objective-decomp} by expanding the squared norm of
+$r+(a-\widehat\alpha)x^c$. Taking expectations and expanding the mean
+squared displacement of $\widehat\alpha_I$ proves
+Eq.~\eqref{eq:math-expected-loss}. These identities hold with any common
+$\epsilon\ge 0$ for which the logged values exist. At $\epsilon=0$, uniform
+rescaling of positive eigenvalues contributes a constant to $y$ and leaves
+$D(a)$ invariant. At fixed positive $\epsilon$, this invariance need not hold.
+
+For a nonconstant $y$ and $R^2>0$, the least-squares fit with intercept gives
+\begin{equation}
+ Q=v_x\widehat\alpha^2\frac{1-R^2}{R^2}.
+ \label{eq:math-Q}
+\end{equation}
+Indeed $K^{-1}\|y^c\|^2=Q+v_x\widehat\alpha^2$ and
+$R^2=v_x\widehat\alpha^2/(Q+v_x\widehat\alpha^2)$.
+For ranks 5--64, $v_x=0.42783013$. We reconstruct $Q$ and the mismatch
+term for each archived aggregate spectrum, then average their values
+across the five checkpoints per arm. The fraction attributed to $Q$ is
+the ratio of the reductions in the two \emph{mean} quantities
+$\bar Q$ and $\overline{D(a)}$. As a cross-check at $a=1.47$, the
+intervention checkpoint for seed 53 gives a reconstructed global loss of
+$0.0028181$, matching the recorded $0.002818$ to its displayed precision.
+The log-rank statistics in the archive are rounded. The reconstruction
+does not use activity labels. An executable check of the identities and
+the aggregate calculations accompanies the source.
+
+\paragraph{Varying the target on frozen checkpoints.}
+For one arm $g$ with five fitted exponents $\widehat\alpha_{gs}$, set $\bar\alpha_g$ to their mean. Averaging Eq.~\eqref{eq:math-objective-decomp} gives
+\begin{equation}
+ \overline D_g(a)=\overline Q_g+v_x\left[(a-\bar\alpha_g)^2+
+ \frac15\sum_s(\widehat\alpha_{gs}-\bar\alpha_g)^2\right].
+ \label{eq:evalcurve}
+\end{equation}
+The between-arm difference is affine in $a$ because the quadratic coefficients are identical. The unregularized-minus-regularized difference is $0.01023$ at $a=1.44$ and $0.00938$ at $a=1.47$.
+
+\paragraph{The two loss terms act in different log-spectral directions.}
+\label{app:math-grad}
+With $y^c$, $x^c$, and $r$ as above, differentiating with respect to the uncentered log-eigenvalues $y$ yields
+\begin{equation}
+ \nabla_y Q=\frac{2}{K}r,\qquad
+ \nabla_y\big[v_x(a-\widehat\alpha)^2\big]=\frac{2}{K}(a-\widehat\alpha)x^c.
+\end{equation}
+The first identity follows by projecting $y$ off the span of the constant vector and $x^c$. The second follows by differentiating the fitted slope. These gradients are orthogonal because $r^\top x^c=0$. The first component penalizes departures from linearity that cannot be absorbed by changing the fitted slope. The second acts in the centered log-rank direction alone. At a differentiable checkpoint let $J=\partial y/\partial\theta$. For any two log-spectral gradients $g_1,g_2$, the inner product of their parameter gradients is $g_1^\top JJ^\top g_2$. Orthogonality in log-spectrum coordinates therefore does not imply that training each component separately would produce independent changes in the molecular representation. This is why the decomposition permits an audit of the loss and motivates a new ablation, but cannot allocate a percentage of a potency gain to either component.
+
+The gradient also identifies which latent coordinates receive a direct
+training signal. With $t_k=y_k+a x_k-\bar y-a\bar x$, the derivative with
+respect to a selected, simple eigenvalue is
+$g_k=2t_k/[K(\lambda_k+\epsilon)]$. The intercept derivative cancels
+because $\sum_{k\in W}t_k=0$. Taking $g_k=0$ outside $W$ and writing
+$u_k$ for the eigenvectors gives $G=\nabla_C D=\sum_{k\in W}g_k u_k u_k^\top$.
+If $H$ stacks the $B$ state vectors and $P=I-\mathbf 1\mathbf 1^\top/B$,
+then $C=H^\top P H/(B-1)$ and
+$\nabla_H D=2PHG/(B-1)$. This formula applies on a neighborhood with
+simple selected eigenvalues. No assertion of differentiability at tied,
+rank-selected eigenvalues is required. Updates to shared projection
+parameters can also alter eigenvalues outside the fitted window.
+
+\subsection{Concentration and Label Information}
+\label{app:math-risk}
+At the terminal LayerNorm, each conformer vector has the form
+$u=b+\operatorname{diag}(\gamma)z$, where $\mathbf 1^\top z=0$ even
+with a positive normalization stabilizer. The vectors $b,\gamma$ are shared
+across all conformers at a fixed checkpoint. The weights in a masked mean
+sum to one, so every pooled state vector lies in the affine space
+$b+\operatorname{diag}(\gamma)\mathbf 1^\perp$.
+Centering removes $b$, giving
+$\operatorname{rank}(C_U)\le d-1=255$ before the numerical covariance shift.
+With nonzero gains, $\operatorname{diag}(\gamma)^{-1}\mathbf 1$ is an
+explicit null direction. Zero gains can further reduce the rank.
+
+For an explicit concentration example for the window penalty, set $\lambda_k=c k^{-a}$ for
+ $2\le k<d$, set $\lambda_d=0$, and take $\lambda_1=L\ge \lambda_2$
+with $a,c>0$ and $d>64$. The resulting rank is at most $d-1$.
+For $\epsilon=0$, $D(a)=0$ on the fitted window at every $L$.
+The leading share tends to one as $L\to\infty$, and the entropy effective
+rank $\exp(-\sum_k p_k\log p_k)$ tends to one, where
+$p_k=\lambda_k/\sum_j\lambda_j$. For positive $\epsilon$,
+choose $\lambda_k=c k^{-a}-\epsilon$ on ranks $2,\ldots,d-1$ with
+$c>\epsilon d^{a}$ to retain this construction. A statistic restricted to
+middle ranks therefore leaves a dominant mode unconstrained, even at
+zero loss.
+
+For the label example let input attributes $X_0,\ldots,X_d$ be mutually
+independent uniform signs and set $Y=X_0$. For positive scales
+$\lambda_1,\ldots,\lambda_d$, define two functions of the same input,
+\begin{align*}
+ H_A&=(\sqrt{\lambda_1}X_0,\sqrt{\lambda_2}X_2,\ldots,\sqrt{\lambda_d}X_d),\\
+ H_B&=(\sqrt{\lambda_1}X_1,\sqrt{\lambda_2}X_2,\ldots,\sqrt{\lambda_d}X_d).
+\end{align*}
+Both vectors have exactly the same distribution, hence the same covariance
+and the same distribution of spectra of independent minibatches.
+$Y$ is a linear function of $H_A$, giving zero minimum squared error.
+For $H_B$, independence gives $\mathbb E[Y\mid H_B]=0$, so the minimum
+error over all measurable heads is $\mathbb E[Y^2]=1$.
+To respect the architectural rank bound at width $d$, perform this construction in $d-1$ coordinates and embed both vectors using the same isometry onto $\mathbf 1^\perp\subset\mathbb R^d$. The equal laws and distinct risks are preserved. The example can also be realized on a finite population comprising
+all sign patterns with equal weights. The argument makes no empirical
+claim about label sufficiency in the chemical data.

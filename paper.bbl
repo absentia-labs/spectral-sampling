@@ -1,0 +1,344 @@
+\begin{thebibliography}{41}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agrawal et~al.(2022)Agrawal, Mondal, Ghosh, and
+  Richards]{agrawal2022alphareq}
+Agrawal, K.~K., Mondal, A.~K., Ghosh, A., and Richards, B.~A.
+\newblock {$\alpha$-ReQ}: Assessing representation quality in self-supervised
+  learning by measuring eigenspectrum decay.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, pp.\  17626--17638, 2022.
+\newblock URL
+  \url{https://papers.neurips.cc/paper_files/paper/2022/file/70596d70542c51c8d9b4e423f4bf2736-Paper-Conference.pdf}.
+
+\bibitem[Arputharaj et~al.(2026)Arputharaj, J{\"o}nsson, and
+  Eilertsen]{arputharaj2026comparative}
+Arputharaj, D.~R., J{\"o}nsson, D., and Eilertsen, G.
+\newblock A comparative study of label-free representation quality metrics in
+  deep learning.
+\newblock \emph{Transactions on Machine Learning Research}, 2026.
+\newblock URL \url{https://openreview.net/forum?id=yknkAksqr1}.
+
+\bibitem[Ash et~al.(2025)Ash, Wognum, Rodr{\'i}guez-P{\'e}rez, Aldeghi, Cheng,
+  Clevert, Engkvist, Fang, Price, Hughes-Oliver, and
+  Walters]{ash2025comparison}
+Ash, J.~R., Wognum, C., Rodr{\'i}guez-P{\'e}rez, R., Aldeghi, M., Cheng, A.~C.,
+  Clevert, D.-A., Engkvist, O., Fang, C., Price, D.~J., Hughes-Oliver, J.~M.,
+  and Walters, W.~P.
+\newblock Practically significant method comparison protocols for machine
+  learning in small molecule drug discovery.
+\newblock \emph{Journal of Chemical Information and Modeling}, 65\penalty0
+  (18):\penalty0 9398--9411, 2025.
+\newblock \doi{10.1021/acs.jcim.5c01609}.
+\newblock URL \url{https://pubs.acs.org/doi/10.1021/acs.jcim.5c01609}.
+
+\bibitem[Avdiunina et~al.(2025)Avdiunina, Jamal, Gusev, and
+  Isayev]{avdiunina2025evaluation}
+Avdiunina, P., Jamal, S., Gusev, F., and Isayev, O.
+\newblock All that glitters is not gold: Importance of rigorous evaluation of
+  proteochemometric models.
+\newblock \emph{Journal of Chemical Information and Modeling}, 65\penalty0
+  (19):\penalty0 10239--10252, 2025.
+\newblock \doi{10.1021/acs.jcim.5c00395}.
+
+\bibitem[Bardenet \& Maillard(2015)Bardenet and
+  Maillard]{bardenet2015concentration}
+Bardenet, R. and Maillard, O.-A.
+\newblock Concentration inequalities for sampling without replacement.
+\newblock \emph{Bernoulli}, 21\penalty0 (3):\penalty0 1361--1385, 2015.
+\newblock \doi{10.3150/14-BEJ605}.
+\newblock URL \url{https://arxiv.org/abs/1309.4029}.
+
+\bibitem[Bardes et~al.(2022)Bardes, Ponce, and LeCun]{bardes2022vicreg}
+Bardes, A., Ponce, J., and LeCun, Y.
+\newblock {VICReg}: Variance-invariance-covariance regularization for
+  self-supervised learning.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2105.04906}.
+
+\bibitem[Bloznelis \& G{\"o}tze(2001)Bloznelis and
+  G{\"o}tze]{bloznelis2001orthogonal}
+Bloznelis, M. and G{\"o}tze, F.
+\newblock Orthogonal decomposition of finite population statistics and its
+  applications to distributional asymptotics.
+\newblock \emph{The Annals of Statistics}, 29\penalty0 (3):\penalty0 899--917,
+  2001.
+\newblock \doi{10.1214/aos/1009210694}.
+
+\bibitem[Bordelon et~al.(2020)Bordelon, Canatar, and
+  Pehlevan]{bordelon2020spectrum}
+Bordelon, B., Canatar, A., and Pehlevan, C.
+\newblock Spectrum dependent learning curves in kernel regression and wide
+  neural networks.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pp.\  1024--1034, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/bordelon20a.html}.
+
+\bibitem[Bouthillier et~al.(2021)Bouthillier, Delaunay, Bronzi, Trofimov,
+  Nichyporuk, Szeto, Mohammadi~Sepahvand, Raff, Madan, Voleti, Ebrahimi~Kahou,
+  Michalski, Arbel, Pal, Varoquaux, and Vincent]{bouthillier2021variance}
+Bouthillier, X., Delaunay, P., Bronzi, M., Trofimov, A., Nichyporuk, B., Szeto,
+  J., Mohammadi~Sepahvand, N., Raff, E., Madan, K., Voleti, V., Ebrahimi~Kahou,
+  S., Michalski, V., Arbel, T., Pal, C., Varoquaux, G., and Vincent, P.
+\newblock Accounting for variance in machine learning benchmarks.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, volume~3, pp.\
+   747--769, 2021.
+\newblock URL
+  \url{https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html}.
+
+\bibitem[Canatar et~al.(2021)Canatar, Bordelon, and
+  Pehlevan]{canatar2021alignment}
+Canatar, A., Bordelon, B., and Pehlevan, C.
+\newblock Spectral bias and task-model alignment explain generalization in
+  kernel regression and infinitely wide neural networks.
+\newblock \emph{Nature Communications}, 12:\penalty0 2914, 2021.
+\newblock \doi{10.1038/s41467-021-23103-1}.
+
+\bibitem[Cawley \& Talbot(2010)Cawley and Talbot]{cawley2010overfitting}
+Cawley, G.~C. and Talbot, N. L.~C.
+\newblock On over-fitting in model selection and subsequent selection bias in
+  performance evaluation.
+\newblock \emph{Journal of Machine Learning Research}, 11\penalty0
+  (70):\penalty0 2079--2107, 2010.
+\newblock URL \url{https://jmlr.org/papers/v11/cawley10a.html}.
+
+\bibitem[{ChEMBL Team}(2026)]{chembl37}
+{ChEMBL Team}.
+\newblock {ChEMBL} database release 37.
+\newblock European Bioinformatics Institute, database release, 2026.
+
+\bibitem[Clauset et~al.(2009)Clauset, Shalizi, and Newman]{clauset2009power}
+Clauset, A., Shalizi, C.~R., and Newman, M. E.~J.
+\newblock Power-law distributions in empirical data.
+\newblock \emph{SIAM Review}, 51\penalty0 (4):\penalty0 661--703, 2009.
+\newblock \doi{10.1137/070710111}.
+\newblock URL \url{https://arxiv.org/abs/0706.1062}.
+
+\bibitem[Ermolov et~al.(2021)Ermolov, Siarohin, Sangineto, and
+  Sebe]{ermolov2021whitening}
+Ermolov, A., Siarohin, A., Sangineto, E., and Sebe, N.
+\newblock Whitening for self-supervised representation learning.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  3015--3024, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/ermolov21a.html}.
+
+\bibitem[Garrido et~al.(2023)Garrido, Balestriero, Najman, and
+  LeCun]{garrido2023rankme}
+Garrido, Q., Balestriero, R., Najman, L., and LeCun, Y.
+\newblock {RankMe}: Assessing the downstream performance of pretrained
+  self-supervised representations by their rank.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202 of \emph{Proceedings of Machine Learning Research},
+  pp.\  10929--10974. PMLR, 2023.
+
+\bibitem[Gross \& Nesme(2010)Gross and Nesme]{gross2010note}
+Gross, D. and Nesme, V.
+\newblock Note on sampling without replacing from a finite collection of
+  matrices.
+\newblock arXiv:1001.2738, 2010.
+\newblock URL \url{https://arxiv.org/abs/1001.2738}.
+
+\bibitem[Hoeffding(1948)]{hoeffding1948class}
+Hoeffding, W.
+\newblock A class of statistics with asymptotically normal distribution.
+\newblock \emph{The Annals of Mathematical Statistics}, 19\penalty0
+  (3):\penalty0 293--325, 1948.
+\newblock \doi{10.1214/aoms/1177730196}.
+\newblock URL \url{https://www.jstor.org/stable/2235637}.
+
+\bibitem[Hoffman \& Wielandt(1953)Hoffman and Wielandt]{hoffman1953variation}
+Hoffman, A.~J. and Wielandt, H.~W.
+\newblock The variation of the spectrum of a normal matrix.
+\newblock \emph{Duke Mathematical Journal}, 20\penalty0 (1):\penalty0 37--39,
+  1953.
+\newblock \doi{10.1215/S0012-7094-53-02004-3}.
+
+\bibitem[Hoffman et~al.(2001)Hoffman, Sen, and Weinberg]{hoffman2001within}
+Hoffman, E.~B., Sen, P.~K., and Weinberg, C.~R.
+\newblock Within-cluster resampling.
+\newblock \emph{Biometrika}, 88\penalty0 (4):\penalty0 1121--1134, 2001.
+\newblock \doi{10.1093/biomet/88.4.1121}.
+
+\bibitem[Horvitz \& Thompson(1952)Horvitz and Thompson]{horvitz1952sampling}
+Horvitz, D.~G. and Thompson, D.~J.
+\newblock A generalization of sampling without replacement from a finite
+  universe.
+\newblock \emph{Journal of the American Statistical Association}, 47\penalty0
+  (260):\penalty0 663--685, 1952.
+\newblock \doi{10.1080/01621459.1952.10483446}.
+
+\bibitem[Ji et~al.(2024)Ji, Wang, Gao, Zheng, Zhang, Ke, and E]{ji2024unimol}
+Ji, X., Wang, Z., Gao, Z., Zheng, H., Zhang, L., Ke, G., and E, W.
+\newblock Exploring molecular pretraining model at scale.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~37, pp.\  46956--46978, 2024.
+\newblock \doi{10.52202/079017-1489}.
+
+\bibitem[Jing et~al.(2022)Jing, Vincent, LeCun, and Tian]{jing2022collapse}
+Jing, L., Vincent, P., LeCun, Y., and Tian, Y.
+\newblock Understanding dimensional collapse in contrastive self-supervised
+  learning.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2110.09348}.
+
+\bibitem[Koltchinskii \& Lounici(2017)Koltchinskii and
+  Lounici]{koltchinskii2017concentration}
+Koltchinskii, V. and Lounici, K.
+\newblock Concentration inequalities and moment bounds for sample covariance
+  operators.
+\newblock \emph{Bernoulli}, 23\penalty0 (1):\penalty0 110--133, 2017.
+\newblock \doi{10.3150/15-BEJ730}.
+\newblock URL \url{https://arxiv.org/abs/1405.2468}.
+
+\bibitem[Marchenko \& Pastur(1967)Marchenko and
+  Pastur]{marchenko1967distribution}
+Marchenko, V.~A. and Pastur, L.~A.
+\newblock Distribution of eigenvalues for some sets of random matrices.
+\newblock \emph{Mathematics of the USSR-Sbornik}, 1\penalty0 (4):\penalty0
+  457--483, 1967.
+\newblock \doi{10.1070/SM1967v001n04ABEH001994}.
+\newblock URL \url{https://www.mathnet.ru/eng/msb4101}.
+
+\bibitem[Martin \& Mahoney(2021)Martin and Mahoney]{martin2021implicit}
+Martin, C.~H. and Mahoney, M.~W.
+\newblock Implicit self-regularization in deep neural networks: Evidence from
+  random matrix theory and implications for learning.
+\newblock \emph{Journal of Machine Learning Research}, 22\penalty0
+  (165):\penalty0 1--73, 2021.
+\newblock URL \url{https://jmlr.org/papers/v22/20-410.html}.
+
+\bibitem[Murphy(1988)]{murphy1988skill}
+Murphy, A.~H.
+\newblock Skill scores based on the mean square error and their relationships
+  to the correlation coefficient.
+\newblock \emph{Monthly Weather Review}, 116\penalty0 (12):\penalty0
+  2417--2424, 1988.
+\newblock \doi{10.1175/1520-0493(1988)116<2417:SSBOTM>2.0.CO;2}.
+
+\bibitem[Nassar et~al.(2020)Nassar, Sokol, Chung, Harris, and
+  Park]{nassar2020robustness}
+Nassar, J., Sokol, P.~A., Chung, S., Harris, K.~D., and Park, I.~M.
+\newblock On $1/n$ neural representation and robustness.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, pp.\  6211--6222, 2020.
+
+\bibitem[Nevalainen et~al.(2014)Nevalainen, Datta, and
+  Oja]{nevalainen2014inference}
+Nevalainen, J., Datta, S., and Oja, H.
+\newblock Inference on the marginal distribution of clustered data with
+  informative cluster size.
+\newblock \emph{Statistical Papers}, 55\penalty0 (1):\penalty0 71--92, 2014.
+\newblock \doi{10.1007/s00362-013-0504-3}.
+\newblock URL \url{https://arxiv.org/abs/1803.01175}.
+
+\bibitem[Nikitin et~al.(2026{\natexlab{a}})Nikitin, Anstine, Zubatyuk, Paliwal,
+  and Isayev]{chembl3d}
+Nikitin, F., Anstine, D.~M., Zubatyuk, R., Paliwal, S.~G., and Isayev, O.
+\newblock Scalable low-energy molecular conformer generation with quantum
+  mechanical accuracy.
+\newblock ChemRxiv, version 3, 2026{\natexlab{a}}.
+
+\bibitem[Nikitin et~al.(2026{\natexlab{b}})Nikitin, Isayev, and
+  Zubatiuk]{chembl3ddata}
+Nikitin, F., Isayev, O., and Zubatiuk, R.
+\newblock {ChEMBL3D}: Quantum-accurate {3D} conformers for {ChEMBL} at scale.
+\newblock Carnegie Mellon University, KiltHub dataset, 2026{\natexlab{b}}.
+
+\bibitem[Quenouille(1956)]{quenouille1956notes}
+Quenouille, M.~H.
+\newblock Notes on bias in estimation.
+\newblock \emph{Biometrika}, 43\penalty0 (3--4):\penalty0 353--360, 1956.
+\newblock \doi{10.1093/biomet/43.3-4.353}.
+
+\bibitem[Richardson \& Gaunt(1927)Richardson and Gaunt]{richardson1927deferred}
+Richardson, L.~F. and Gaunt, J.~A.
+\newblock The deferred approach to the limit. part {I}. single lattice. part
+  {II}. interpenetrating lattices.
+\newblock \emph{Philosophical Transactions of the Royal Society of London.
+  Series A}, 226:\penalty0 299--361, 1927.
+\newblock \doi{10.1098/rsta.1927.0008}.
+
+\bibitem[Roy \& Vetterli(2007)Roy and Vetterli]{roy2007effective}
+Roy, O. and Vetterli, M.
+\newblock The effective rank: A measure of effective dimensionality.
+\newblock In \emph{15th European Signal Processing Conference}, pp.\  606--610,
+  2007.
+\newblock URL
+  \url{https://www.eurasip.org/Proceedings/Eusipco/Eusipco2007/Papers/a5p-h05.pdf}.
+
+\bibitem[Serfling(1974)]{serfling1974probability}
+Serfling, R.~J.
+\newblock Probability inequalities for the sum in sampling without replacement.
+\newblock \emph{The Annals of Statistics}, 2\penalty0 (1):\penalty0 39--48,
+  1974.
+\newblock \doi{10.1214/aos/1176342611}.
+
+\bibitem[Stringer et~al.(2019)Stringer, Pachitariu, Steinmetz, Carandini, and
+  Harris]{stringer2019geometry}
+Stringer, C., Pachitariu, M., Steinmetz, N., Carandini, M., and Harris, K.~D.
+\newblock High-dimensional geometry of population responses in visual cortex.
+\newblock \emph{Nature}, 571:\penalty0 361--365, 2019.
+\newblock \doi{10.1038/s41586-019-1346-5}.
+
+\bibitem[Tao(2012)]{tao2012topics}
+Tao, T.
+\newblock \emph{Topics in Random Matrix Theory}, volume 132 of \emph{Graduate
+  Studies in Mathematics}.
+\newblock American Mathematical Society, 2012.
+\newblock \doi{10.1090/gsm/132}.
+
+\bibitem[Tropp(2012)]{tropp2012user}
+Tropp, J.~A.
+\newblock User-friendly tail bounds for sums of random matrices.
+\newblock \emph{Foundations of Computational Mathematics}, 12\penalty0
+  (4):\penalty0 389--434, 2012.
+\newblock \doi{10.1007/s10208-011-9099-z}.
+\newblock URL
+  \url{https://tropp.caltech.edu/papers/Tro11-User-Friendly-preprint.pdf}.
+
+\bibitem[Wallach \& Heifets(2018)Wallach and Heifets]{wallach2018memorization}
+Wallach, I. and Heifets, A.
+\newblock Most ligand-based classification benchmarks reward memorization
+  rather than generalization.
+\newblock \emph{Journal of Chemical Information and Modeling}, 58\penalty0
+  (5):\penalty0 916--932, 2018.
+\newblock \doi{10.1021/acs.jcim.7b00403}.
+
+\bibitem[Wu et~al.(2018)Wu, Ramsundar, Feinberg, Gomes, Geniesse, Pappu,
+  Leswing, and Pande]{wu2018moleculenet}
+Wu, Z., Ramsundar, B., Feinberg, E.~N., Gomes, J., Geniesse, C., Pappu, A.~S.,
+  Leswing, K., and Pande, V.
+\newblock {MoleculeNet}: a benchmark for molecular machine learning.
+\newblock \emph{Chemical Science}, 9\penalty0 (2):\penalty0 513--530, 2018.
+\newblock \doi{10.1039/C7SC02664A}.
+
+\bibitem[Zbontar et~al.(2021)Zbontar, Jing, Misra, LeCun, and
+  Deny]{zbontar2021barlow}
+Zbontar, J., Jing, L., Misra, I., LeCun, Y., and Deny, S.
+\newblock Barlow twins: Self-supervised learning via redundancy reduction.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  12310--12320, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/zbontar21a.html}.
+
+\bibitem[Zdrazil et~al.(2024)Zdrazil, F{\'e}lix, Hunter, Manners, Blackshaw,
+  Corbett, de~Veij, Ioannidis, Mendez~Lopez, Mosquera, Magarinos, Bosc, Arcila,
+  Kizil{\"o}ren, Gaulton, Bento, Adasme, Monecke, Landrum, and
+  Leach]{zdrazil2024chembl}
+Zdrazil, B., F{\'e}lix, E., Hunter, F., Manners, E.~J., Blackshaw, J., Corbett,
+  S., de~Veij, M., Ioannidis, H., Mendez~Lopez, D., Mosquera, J.~F., Magarinos,
+  M.~P., Bosc, N., Arcila, R., Kizil{\"o}ren, T., Gaulton, A., Bento, A.~P.,
+  Adasme, M.~F., Monecke, P., Landrum, G.~A., and Leach, A.~R.
+\newblock The {ChEMBL} database in 2023: A drug discovery platform spanning
+  multiple bioactivity data types and time periods.
+\newblock \emph{Nucleic Acids Research}, 52\penalty0 (D1):\penalty0
+  D1180--D1192, 2024.
+\newblock \doi{10.1093/nar/gkad1004}.
+
+\end{thebibliography}

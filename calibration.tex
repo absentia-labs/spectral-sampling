@@ -1,0 +1,21 @@
+\subsection{Calibration at a Frozen Checkpoint}
+\label{sec:two-size}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/target_sensitivity.pdf}
+\caption{Testing the spectral target. A shows the mean over 20 uniform state batches per size from one frozen seed-53 checkpoint. Each triangle extrapolates from its labeled size and the next smaller size. The dashed horizontal line is the directly measured all-state value. B evaluates the same ten trained checkpoints at different target exponents. Each curve averages five full-state losses. The dotted lines mark the full-state evaluation reference 1.44 and batch training target 1.47.}
+\label{fig:calibration}
+\end{figure*}
+At the unregularized seed-53 checkpoint, the exponent measured over all 40,601 training states is $1.437601$. With 20 batches at each of $B=128,256,512,1024$, the four mean exponents are $1.73750$, $1.57985$, $1.50459$ and $1.46762$. The last value motivated the historical training target of $1.47$. At $B=1{,}024$ the corresponding offsets for penalty strengths $0$, $0.1$, $0.3$ and $1.0$ on this seed were $+0.03002$, $+0.03786$, $+0.03877$ and $+0.03564$. The original baseline correction understates the offset at each of the three regularized checkpoints.
+
+Can two batch sizes approximate the measured full-state slope? Following the bias-cancellation idea of \citet{richardson1927deferred,quenouille1956notes}, set $q_B=1/B-1/S$ as in Proposition~\ref{prop:curvature}. For $B_1<B_2$, take the intercept at $q=0$ of the line through the two measured means,
+\begin{equation}
+ \widetilde\alpha_{12}=
+ \frac{q_{B_1}\bar\alpha_{B_2}-q_{B_2}\bar\alpha_{B_1}}
+      {q_{B_1}-q_{B_2}} .
+ \label{eq:twosize}
+\end{equation}
+Under the separation and perturbation conditions of Proposition~\ref{prop:curvature}, the leading state contribution cancels exactly. The remaining pair coefficient is $-2(S-B_1)(S-B_2)/[S(S-3)(B_1-1)(B_2-1)]$. Corollary~\ref{cor:two-size} gives the remainder and the effect of a finite number of calibration draws. For the adjacent pairs, in increasing size order, the estimates are $1.42319$, $1.43027$ and $1.43158$ (Figure~\ref{fig:calibration}A). All three fall below the direct measurement. For $512/1024$, absolute error falls from $0.03002$ for the larger batch mean to $0.00602$ for the intercept. The sole checkpoint with measurements at all four sizes is also the one used to choose the training target. This retrospective check measures approximation at that checkpoint. The per-draw calibration records are unavailable, so this improvement has no recoverable Monte Carlo interval and does not establish lower expected squared estimation error. No two-size correction was used to train the regressor.
+
+\paragraph{Which part of the spectral loss changed?}
+At the reference $a=1.44$, the five-pair mean free-slope residual $Q$ falls from $0.009704$ to $0.000860$, and the slope-mismatch term in Eq.~\eqref{eq:math-objective-decomp} falls from $0.001599$ to $0.000209$. Thus $86.4\%$ of the decrease in full-state discrepancy comes from straightening the fitted segment. Re-evaluating the same ten frozen checkpoints at $a=1.47$ gives $94.3\%$ (Figure~\ref{fig:calibration}B). Appendix~\ref{app:math-reconstruct} reconstructs both terms from each recorded slope and log-rank $R^2$. These are changes in a geometric loss. Predictive utility is measured on the held-out activity rows.

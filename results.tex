@@ -1,0 +1,42 @@
+\subsection{Full-State Geometry}
+\paragraph{Evaluation conventions.}
+Each selected checkpoint is evaluated on all 40,601 unique training states, weighting each state once. For $p_k=\lambda_k/\sum_j\lambda_j$, we report leading share $p_1$ and covariance effective rank $\exp(-\sum_k p_k\log p_k)$, with $0\log0=0$. The terminal LayerNorm and conformer mean limit unshifted covariance rank to 255 in 256 dimensions. Low middle-rank loss alone neither prevents a dominant leading mode nor guarantees label information (Appendix~\ref{app:math-risk}).
+
+\paragraph{Control across paired runs.}
+Unregularized exponents span 1.3433--1.5121; regularized exponents span 1.4058--1.4294 (Figure~\ref{fig:spectral-pairs}A). Their sample standard deviation falls from 0.06685 to 0.00950, an 85.8\% reduction across the five observed pairs. This is variability across trained encoders, distinct from batch variability at a frozen encoder. The regularized mean exponent is 1.4196, below the batch training target of 1.47. All five regularized models have a higher log-rank fit $R^2$ and a lower leading variance share than their paired baselines; mean leading share falls from 12.97\% to 11.10\%. Mean effective rank changes by $-0.10$ from 37.52 (nominal paired 95\% interval $[-2.88,2.69]$). These results support more consistent middle-rank geometry, without a clear increase in overall effective rank.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/spectral_seed_pairs.pdf}
+\caption{Geometry and held-out prediction for the same five paired seeds. A: each line connects the baseline and regularized full-training-state exponents. B: paired RMSE changes in the primary cohort and its disjoint complement. Values left of zero favor regularization. The outside-primary cohort is a retrospective decomposition of the frozen test scores.}
+\label{fig:spectral-pairs}
+\end{figure*}
+
+\paragraph{Controlled sampling check.}
+Three synthetic 2,048-state populations share $C=\operatorname{diag}(j^{-1.44})_{j=1}^{16}$ but allocate different numbers of states to each axis. At $B=512$, rare-tail support has smaller exact covariance MSE than balanced support (0.02540 versus 0.02697), yet a larger mean fitted-slope error ($+0.3065$ versus $+0.0304$; Monte Carlo standard errors 0.0612 and 0.0087). Each estimate uses 200 fresh subsets and ranks 5--16. Thus global covariance variance does not order the nonlinear slope biases. For error tolerance 0.1 and failure probability 0.05, the sufficient certificate selects the full population in all three designs (Appendix~\ref{app:synthetic-sampling}).
+
+\subsection{Held-Out Potency}
+\paragraph{Endpoints and uncertainty.}
+The primary cohort contains test rows from target--endpoint pairs with at least 80 training, 10 validation and 10 test states in the split inventory. The strict subset requires 160, 20 and 20, respectively. These masks use state identities and counts, not held-out potency values. The same ten checkpoints score all 10,362 held-out rows. The primary endpoint and checkpoint identities were fixed before test evaluation. RMSE is computed over rows within each model and cohort, then averaged over seeds; each interval uses the five regularized-minus-baseline differences. These intervals quantify only nominal training-seed uncertainty on this split. They do not measure uncertainty across scaffolds or account for reuse of seed 53 in development.
+
+\begin{table*}[t]
+\caption{Held-out RMSE in pChEMBL units, averaged over five paired seeds. Intervals are nominal two-sided 95\% paired $t$ intervals with four degrees of freedom. Wins count negative paired changes. The last row is reconstructed retrospectively; the three prespecified cohorts above it overlap.}
+\label{tab:spectral-cohorts}
+\centering\small
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Cohort & Rows & Baseline & Regularized & Mean change & Wins & 95\% interval\\
+\midrule
+Primary & 6,398 & 0.9003 & 0.8953 & $-0.0050$ & 4/5 & $[-0.0116,\;0.0016]$\\
+Strict & 5,400 & 0.8873 & 0.8826 & $-0.0047$ & 4/5 & $[-0.0118,\;0.0023]$\\
+All & 10,362 & 0.9430 & 0.9448 & $+0.0018$ & 2/5 & $[-0.0059,\;0.0096]$\\
+\midrule
+Outside primary (post hoc) & 3,964 & 1.0080 & 1.0195 & $+0.0116$ & 2/5 & $[-0.0051,\;0.0282]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Primary validation RMSE decreases from 0.88301 to 0.87576. On the locked primary test, the mean paired change is $-0.00499$, a 0.55\% reduction from baseline. Four seeds improve and one worsens, but the interval includes zero (Table~\ref{tab:spectral-cohorts}). The strict-subset change is similar. The all-row mean changes direction, with an interval that also includes zero. The evidence therefore establishes neither a predictive improvement nor predictive equivalence.
+
+\paragraph{Why the aggregate changes direction.}
+Squared-error additivity recovers the disjoint complement from each model's primary and all-row scores (Appendix~\ref{app:spectral-audit}). Averaged within seed before aggregation, MSE changes by $-0.00895$ inside primary and $+0.02358$ outside. The latter group contains 38.3\% of test rows, enough to offset the primary improvement. This is an arithmetic explanation, not evidence that assay support causes the difference: target, endpoint, chemotype and residual scale can all differ between groups. The primary mean remains negative after every single-seed omission; the all-row mean becomes negative when seed 101 is omitted. These are descriptive influence checks, not reasons to exclude a run. Secondary metrics and an affine error decomposition appear in Appendix~\ref{app:spectral-audit}.

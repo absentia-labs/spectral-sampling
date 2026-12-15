@@ -1,0 +1,98 @@
+\section{Operational Consequences and Discriminating Experiments}
+\label{app:design}
+\subsection{Planning a Spectral Batch at a Fixed Checkpoint}
+\label{app:batch-planning}
+Let $c_\alpha=\eta\sqrt{K v_x}$ for a desired exponent error $\eta>0$.
+For a simultaneous root-loss error $\zeta>0$, define
+\[
+ r_*=\min\left\{1-e^{-c_\alpha},\ 1-e^{-\zeta\sqrt K}\right\}.
+\]
+If $V_B\le\delta\tau^2r_*^2$ and $\tau>0$, then on one event of probability
+at least $1-\delta$,
+\[
+ |\widehat\alpha_{C_I}-\widehat\alpha_C|\le\eta,\qquad
+ |\sqrt{D_{C_I}(a)}-\sqrt{D_C(a)}|\le\zeta\quad\text{for every }a.
+\]
+No extra union bound is required because both statements use the same
+covariance event. Without a root-loss tolerance, use only the first term.
+Each term lies strictly between zero and one, ensuring $t<\tau$.
+Both nonnegative coefficients of $V_B$ decrease as $B$ increases: the state
+coefficient is proportional to $(S-B)/B$, and the pair coefficient is a
+constant times $(S-B)(S-B-1)/(B(B-1))$, with the latter zero at $B=S-1,S$.
+The smallest certified integer therefore follows by binary search.
+The exhaustive software check covers 36 synthetic settings and 3,321 subsets.
+The logarithmic modulus certifies a strictly smaller batch than the derivative
+bound in six settings and never a larger one; these are small-population checks,
+not molecular experiments.
+
+The released \texttt{plan\_spectral\_batch.py} performs two streaming passes
+over an $S\times d$ frozen state array, accumulating $C$ and its radial fourth
+moment; it then evaluates the window floor and searches $2,\ldots,S$.
+Its cost is $O(Sd^2+d^3+\log S)$ arithmetic and $O(d^2+cd)$ working
+memory for a chunk of $c$ rows. A returned value near $S$ diagnoses a
+conservative certificate, not a failure of smaller batches in practice.
+When $\tau=0$ the unshifted functional is undefined at a window rank and
+the program declines certification. The sufficient batch size is recomputed
+for each checkpoint; it is not automatically valid along an optimization
+trajectory. The numerical implementation uses floating-point moments and
+eigenvalues; the theorem is an exact-arithmetic statement, not an interval-arithmetic
+certificate. The original study lacks the saved state arrays needed to run
+this planner on its ten molecular checkpoints.
+
+\subsection{What the Existing Comparisons Isolate}
+Within the final five-seed study, the prediction architecture, state library,
+supervised objective and paired initialization scheme are shared. The
+comparison tests the implemented uniform-state spectral intervention as a
+whole. The earlier activity-row-deduplicated pilot also differed in batch
+size, target and strength; its difference from the final study does not
+identify a sampler effect. Likewise, decomposing the \emph{value} of the
+full loss into $Q$ and slope mismatch does not show what training with
+either component alone would do: their neural-parameter gradients need
+not be orthogonal (Appendix~\ref{app:math-grad}).
+
+\subsection{A Prospective Experiment to Resolve Predictive Utility}
+The relevant uncertainty is whether sampling-aware geometric control yields
+a practically useful predictive improvement on new chemistry. A prospective
+study should specify a distinct, uninspected molecular panel, with scaffold
+or temporal holdout appropriate to the intended application, before fitting
+or scoring. This follows the broader distinction between benchmark accuracy
+and prospective chemical generalization
+\citep{wu2018moleculenet,wallach2018memorization,avdiunina2025evaluation}.
+
+\begin{table}[ht]
+\caption{Proposed comparisons. These experiments have not been run in this revision.}
+\label{tab:next-experiment}
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}>{\raggedright\arraybackslash}p{.37\textwidth}@{}}
+\toprule
+Question & Matched comparison & Necessary controls\\
+\midrule
+What part of the loss helps?
+& Zero penalty; $\beta Q$; $\beta v_x(a-\widehat\alpha)^2$; their sum.
+& Same input streams, parameter counts, update budget, rank window and validation search budget.\\[4pt]
+Does the sampling unit matter?
+& Uniform states versus deduplicated activity-row states.
+& Match distinct-state batch size where feasible; record exact induced sampling law; separate target and strength selection.\\[4pt]
+Does the estimator matter?
+& Recomputed batch eigenspectrum versus the earlier cached-basis spectral implementation.
+& State population, covariance conventions, checkpoint policy and tuning compute; distinguish estimator and objective changes.\\[4pt]
+Does the effect transfer?
+& Independently locked scaffold or temporal partitions, with paired repeated training.
+& Predeclared primary cohort, task weights, practically meaningful effect size, and all-row secondary outcome.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Targets, strengths and rank windows must be selected using training and
+validation information only. Comparison of the full loss with its components
+should give all arms the same validation budget, since using the full-loss
+optimum for every arm can favor that objective. Retain per-state arrays at
+calibration checkpoints; full per-draw spectra for both calibration sizes;
+and per-row paired predictions with scaffold, state, target and endpoint
+identifiers. The first two enable evaluation of the certificate, signed-bias
+approximation and extrapolation variance. The last enables uncertainty at
+the chemical grouping level in addition to optimization-seed variation
+\citep{bouthillier2021variance,ash2025comparison}. Predefine a practical
+improvement threshold rather than judging only a $p$ value. Repeated
+adaptation to an inspected test panel cannot replace an independent final
+comparison \citep{cawley2010overfitting}.

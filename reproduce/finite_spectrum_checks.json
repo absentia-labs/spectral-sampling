@@ -1,0 +1,59 @@
+{
+  "exact_design": {
+    "subset_covariances_enumerated": 1976,
+    "nonvacuous_local_checks": 48,
+    "largest_absolute_variance_identity_error": 1.7053025658242404e-13
+  },
+  "row_subsets_for_inverse_probability_estimator": 120,
+  "sign_construction": {
+    "two_rank_expected_slopes": [
+      1.9024060835907184,
+      2.097593916409282
+    ],
+    "distinct_states_shifted_slope_bias": [
+      -0.09759356455864876,
+      0.09759348171190885
+    ],
+    "ranks_5_to_64_expected_slopes": [
+      1.4399999696920391,
+      1.4400000136679332
+    ]
+  },
+  "bias_curvature": {
+    "max_central_difference_disagreement": 3.9076253344205725e-10,
+    "examples": [
+      {
+        "B": 3,
+        "quadratic_coefficient": 0.7058529767323489,
+        "tested_step": 0.020000663493155917,
+        "actual_remainder": 3.5644054983725187e-06,
+        "third_order_bound": 0.07497415012032252
+      },
+      {
+        "B": 5,
+        "quadratic_coefficient": 0.22055283927007752,
+        "tested_step": 0.03527314396248221,
+        "actual_remainder": 3.2449108568454723e-07,
+        "third_order_bound": 0.07392511098429756
+      },
+      {
+        "B": 8,
+        "quadratic_coefficient": 0.03032376831745439,
+        "tested_step": 0.08633625384340293,
+        "actual_remainder": 5.770375273102463e-06,
+        "third_order_bound": 0.06496559680161876
+      }
+    ]
+  },
+  "two_size_remainder": {
+    "population_size": 40,
+    "batch_sizes": [
+      38,
+      39
+    ],
+    "subsets_enumerated": 820,
+    "exact_pair_coefficient": -1.922263657683288e-06,
+    "actual_remainder": 2.565756930786153e-07,
+    "remainder_upper_bound": 0.11697186176393673
+  }
+}

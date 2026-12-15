@@ -1,0 +1,40 @@
+\subsection{Training and Evaluation Procedure}
+\label{arch:algorithm}
+Algorithm~\ref{alg:training} summarizes the treatment's mathematical update.
+It distinguishes the activity and state sampling units, the shifted training
+statistic, and the unshifted full-state diagnostic. It is an algorithmic
+specification of the recorded method; the numerical supplement does not
+contain the full neural-training inputs or replace the original trainer.
+
+\begin{algorithm}[ht]
+\caption{Two-stream spectral regularization (treatment arm)}
+\label{alg:training}
+\begin{algorithmic}[1]
+\REQUIRE Frozen conformer cache $u_{ik}$ and masks $m_{ik}$; training activity rows; $S$ distinct training states; validation rows; fixed $a=1.47$, $\epsilon=10^{-6}$, $W=\{5,\ldots,64\}$, $\beta=1$.
+\STATE Initialize projection $\theta$, context/head $\psi$, and isolated sampler random stream; set best validation RMSE to $+\infty$.
+\FOR{epoch $q=1,\ldots,30$}
+  \STATE Set $s_q=\min\{1,\max\{0,(q-5)/5\}\}$; shuffle the activity rows.
+  \FOR{activity batch $J$ of at most 256 rows}
+    \STATE Compute $h_{i(j)}$ and $\hat y_j$ by Eqs.~\eqref{arch:latent} and \eqref{arch:head}; set $L=|J|^{-1}\sum_{j\in J}(\hat y_j-y_j)^2$.
+    \STATE Take the next full 1,024-state block $I$ from the state permutation; discard any incomplete tail and reshuffle when necessary. The block is drawn on every activity batch, warmup included.
+    \STATE Compute pooled state vectors with the current $\theta$ and form $C_I$ by Eq.~\eqref{arch:cov}.
+    \STATE Symmetrize $C_I$; order eigenvalues of $C_I+\epsilon\mathrm{Id}$ descending and floor them at $\epsilon$.
+    \STATE Add $s_q\beta D_{C_I}(a)$ to $L$, using their logarithms on $W$ and the free intercept in Eq.~\eqref{eq:math-loss}. While $s_q=0$ this term and its gradient vanish exactly.
+    \STATE Differentiate $L$; clip the joint gradient norm at 5; update $(\theta,\psi)$ with AdamW.
+  \ENDFOR
+  \STATE Evaluate primary validation RMSE; retain the first checkpoint attaining the best value so far.
+\ENDFOR
+\STATE Freeze checkpoint identities and evaluation rules before test scoring.
+\STATE Diagnose each frozen checkpoint on all training states in float64, using unshifted positive eigenvalues; score potency on the frozen held-out cohorts.
+\end{algorithmic}
+\end{algorithm}
+
+The baseline removes the spectral term and uses the same supervised model,
+optimizer settings and checkpoint criterion. No spectral statistic or
+cross-molecule batch is needed at inference. A permutation block is uniform
+marginally, but after earlier updates its unused states can be dependent on
+the current encoder. Drawing the block during warmup leaves every warmup
+gradient unchanged, but it does advance the permutation, so the block an
+update receives depends on the warmup length. The fixed-checkpoint theorems concern a fresh uniform
+subset of a frozen state array; they do not assert conditional unbiasedness
+of every online training update or convergence of this optimizer.

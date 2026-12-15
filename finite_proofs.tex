@@ -1,0 +1,158 @@
+\subsection{Exact Covariance Noise under State Sampling}
+\label{app:finite-proof}
+For $i\ne j$, let $L_{ij}=(h_i-h_j)(h_i-h_j)^\top/2$. Both the full and sampled covariances are averages of $L_{ij}$ over unordered pairs. Define the row means $\bar L_i=(S-1)^{-1}\sum_{j\ne i}L_{ij}$ and the two centered components
+\begin{equation}
+ A_i=\frac{S-1}{S-2}(\bar L_i-C),\qquad
+ G_{ij}=L_{ij}-C-A_i-A_j .
+ \label{eq:projection-pair}
+\end{equation}
+Their sums satisfy $\sum_i A_i=0$ and $\sum_{j\ne i}G_{ij}=0$ for each $i$. Write $\nu_1=S^{-1}\sum_i\|A_i\|_F^2$ and $\nu_2=\binom S2^{-1}\sum_{i<j}\|G_{ij}\|_F^2$.
+
+\begin{lemma}[Design variance of the state covariance]\label{lem:exact-variance}
+For the sampling law in Theorem~\ref{thm:transfer},
+\begin{align}
+ V_B &= a_B\nu_1+b_B\nu_2,\label{eq:variance-exact}\\
+ a_B &=\frac{4(S-B)}{B(S-1)},\qquad
+ b_B=\frac{(S-B)(S-B-1)}{\binom{B}{2}(S-2)(S-3)}.
+ \label{eq:design-dials}
+\end{align}
+The same coefficients hold for any fixed scalar linear functional applied to $C_I-C$, with $\nu_1,\nu_2$ computed from its scalar projections.
+\end{lemma}
+
+\begin{proof}
+This is the second-order finite-population decomposition specialized to state covariance \citep{bloznelis2001orthogonal}. Averaging Eq.~\eqref{eq:projection-pair} in the selected set $I$ gives
+\[
+ C_I-C=\frac{2}{B}\sum_{i\in I}A_i+
+       \frac{1}{\binom B2}\sum_{i<j\in I}G_{ij}.
+\]
+For the first term, expanding the squared norm uses one-state inclusion $B/S$, two-state inclusion $B(B-1)/(S(S-1))$ and $\sum_{i\ne j}\langle A_i,A_j\rangle_F=-\sum_i\|A_i\|_F^2$. Its contribution is $a_B\nu_1$. The cross term vanishes. For each $A_i$, the residuals on incident pairs sum to zero, as do those on nonincident pairs. Inclusion probabilities are constant within each of these classes.
+
+For the second term write $T=\sum_{i<j}\|G_{ij}\|_F^2$. The sum of inner products over \emph{ordered} pairs of distinct edges sharing a vertex is $-2T$, by squaring each zero row sum. The sum over disjoint edges is $T$, by squaring the zero total sum. If $p_j=(B)_j/(S)_j$ with falling factorials, the expected squared norm of the unnormalized pair sum is $(p_2-2p_3+p_4)T$. Now $p_2-2p_3+p_4=p_2(S-B)(S-B-1)/((S-2)(S-3))$. Dividing by $\binom B2^2$ gives the second term. The argument uses only bilinearity of an inner product, hence it applies to the scalar case.
+\end{proof}
+
+\paragraph{Evaluation from the state matrix.}
+Let $z_i=h_i-\bar h$, $M=S^{-1}\sum_i z_i z_i^\top$ and $m_4=S^{-1}\sum_i\|z_i\|_2^4$. The full covariance is $C=S M/(S-1)$ and $A_i=S(z_i z_i^\top-M)/(2(S-2))$. Consequently
+\begin{align}
+ \nu_1 &=\left(\frac{S}{2(S-2)}\right)^2(m_4-\|M\|_F^2),\\
+ \nu_2 &=\frac{S}{S-1}\left[\frac{m_4+(\operatorname{tr}M)^2}{2}+\|M\|_F^2\right]
+        -\|C\|_F^2-\frac{2(S-2)}{S-1}\nu_1 .\label{eq:moment-eval}
+\end{align}
+For the second identity, the mean of $\|L_{ij}\|_F^2$ over distinct pairs equals the bracketed term times $S/(S-1)$. Expand $\|z_i-z_j\|^4/4$ under two independent uniform state indices and use $\sum z_i=0$. Pairs with identical indices contribute zero. Subtract $\|C\|_F^2$ and apply Eq.~\eqref{eq:variance-exact} with $B=2$. Two passes over the state array suffice. No pair table is needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+By Markov's inequality, $\|E\|_F\le t$ with probability at least $1-\delta$, where $E=C_I-C$. For $V_B=0$ equality of covariances holds almost surely. Write $y_I,y_U$ for the vectors of window log-eigenvalues and $d_k=\lambda_k(C_I)-\lambda_k(C)$. On the stated event $|d_k|\le t<\tau$ and the population's shifted window eigenvalues are at least $\tau$. For $t>0$, convexity of $\ell(r)=-\log(1-r)$ and $\ell(0)=0$ give
+\[
+ |y_{I,k}-y_{U,k}|\le\ell(|d_k|/\tau)
+ \le \frac{|d_k|}{t}\ell(t/\tau).
+\]
+The first inequality also bounds an upward shift because $\log(1+r)\le-\log(1-r)$. The Hoffman--Wielandt inequality gives $\sum_k d_k^2\le\|E\|_F^2$, hence $\|y_I-y_U\|_2\le\ell(t/\tau)$. For $x^c=x-\bar x\mathbf1$, set $w=x^c/\|x^c\|_2^2$ and let $P$ subtract the window mean. The identities $\widehat\alpha_G=-w^\top y_G$ and $\sqrt{D_G(a)}=\|P(y_G+a x)\|_2/\sqrt K$ yield Eqs.~\eqref{eq:transfer-slope} and \eqref{eq:transfer-loss}. Their event does not depend on $a$. For any batch and $\epsilon>0$ the logarithm is $1/\epsilon$-Lipschitz on the shifted spectra. Taking the $L^2(I)$ triangle inequality in $\sqrt{D_C(a)}\le\sqrt{D_{C_I}(a)}+\|E\|_F/(\epsilon\sqrt K)$ proves Eq.~\eqref{eq:transfer-expect}.
+\end{proof}
+
+\paragraph{A batch-size obstruction.}
+Before the numerical shift, the sample covariance has rank at most $r=\min(B-1,d-1)$ under the paper's terminal LayerNorm (Appendix~\ref{app:math-risk}). All ranks $Z=\{k\in W:k>r\}$ have the same shifted log value $\log\epsilon$ for $\epsilon>0$. If $|Z|\ge2$, minimizing the loss on these ranks alone yields
+\[
+ D_{C_I}(a)\ge \frac{a^2}{K}\sum_{k\in Z}(\log k-\overline{\log k}_{Z})^2.
+\]
+Thus a positive target slope incurs a nonzero loss floor if the fitting window extends at least two ranks into the nullspace. The experimental sizes $B\ge128$ avoid this structural obstruction at rank 64.
+
+\paragraph{An alternative estimator for a deduplicated activity batch.}
+Suppose the $b\ge2$ activity rows are sampled uniformly without replacement, $m_i$ is the number of rows for state $i$, and every state occurs. Put $a(m)=\binom{N-m}{b}/\binom Nb$, with impossible binomial choices set to zero. The joint inclusion probability of distinct states $i,j$ is $\pi_{ij}=1-a(m_i)-a(m_j)+a(m_i+m_j)>0$. In the set $A$ of represented states, the pairwise Horvitz--Thompson estimator \citep{horvitz1952sampling} is
+\[
+ \widetilde C_A=\frac{1}{S(S-1)}\sum_{i<j\in A}
+       \frac{(h_i-h_j)(h_i-h_j)^\top}{\pi_{ij}}.
+\]
+Each term is positive semidefinite. Taking the expectation of its inclusion indicator divided by $\pi_{ij}$ gives one, hence $\mathbb E\widetilde C_A=C$. This identity averages over \emph{all} row batches, including those representing only one state, for which the sum is zero. Rare state pairs can have high weights. Evaluating the subsequent nonlinear loss still involves a batch-to-population discrepancy. The molecular experiments used the separate uniform sampler. The inverse-inclusion estimator was verified by enumeration only.
+
+\subsection{Why the Full Covariance Does Not Determine the Sign of Bias}
+\label{app:sign-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:opposite}]
+Let $e_j$ be orthonormal axes and $n_j$ positive even counts summing to $S$. Place $n_j/2$ observations at each of $\pm\sqrt{(S-1)\lambda_j/n_j}\,e_j$. The mean is zero and the covariance is $C=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)$. When $h_i$ is omitted, the mean of the retained observations shifts by $-h_i/(S-1)$. Accounting for this centering gives
+\begin{equation}
+ C_{-i}=\frac{S-1}{S-2}\left(C-\frac{S}{(S-1)^2}h_i h_i^\top\right).
+ \label{eq:loo-cov}
+\end{equation}
+Inside the parentheses, only the omitted axis $j$ changes, from $\lambda_j$ to $r_j\lambda_j$, where $r_j=1-S/((S-1)n_j)$. The common scalar in front adds the same constant to each log eigenvalue and cancels from the unshifted fitted slope.
+
+For $S=6$, $(\lambda_1,\lambda_2)=(4,1)$, and either allocation of counts, $4r_1>1$. Both window eigenvalues are positive and retain their order after any omission. Full-state slope is $\log(4)/\log(2)=2$. Omitting from axis 1 adds $\log(r_1)/\log2$ to this value. Omitting from axis 2 subtracts $\log(r_2)/\log2$. The expected change is
+\begin{equation}
+ \frac{n_1\log(1-6/(5n_1))-n_2\log(1-6/(5n_2))}{6\log 2}.
+\end{equation}
+Swapping counts $(2,4)$ to $(4,2)$ reverses its sign. The respective expected slopes are $1.90240608$ and $2.09759392$.
+
+For the experimental window take $d=65$, $\lambda_j=j^{-1.44}$, and $n_j=100$ except for one distinguished rank $j_*$ with $n_{j_*}=64$, so $S=6{,}464$. In either assignment $\min_j r_j=1-S/(64(S-1))>(64/65)^{1.44}$. Even the closest adjacent eigenvalues keep their order after a deletion. Set $w_k=(x_k-\bar x)/\sum_{\ell\in W}(x_\ell-\bar x)^2$. Since $\sum w_k=0$, the expected change from the population exponent $1.44$ equals
+\begin{equation}
+ -w_{j_*}[g(64)-g(100)],\qquad
+ g(n)=\frac{n}{S}\log\!\left(1-\frac{S}{(S-1)n}\right).
+\end{equation}
+The derivative of $Sg(n)$ is $\log(1-u)+u/(1-u)>0$ at $u=S/((S-1)n)\in(0,1)$, by differentiation in $u$ and its value at zero. Thus the sign is the sign of $w_{j_*}$, which is negative for $j_*=5$ and positive for $j_*=64$. The differences are small here. The numerical size of a chemical effect must be measured.
+
+Both signs persist for any prescribed $\epsilon>0$ after common, sufficiently large scaling of all state vectors. Indeed scaling by $c$ replaces the shift by $\epsilon/c^2$ inside the slope, and there are finitely many positive window spectra. Coincident embeddings in the axis construction are also inessential. For each population, perturb the points slightly to make them distinct, center them, and multiply each column vector by $C^{1/2}C_{\rm pert}^{-1/2}$. This invertible change restores $C$ exactly and tends to the identity as the perturbations vanish. Continuity preserves both strict signs.
+\end{proof}
+
+\subsection{Finite-Population Moments Governing Local Bias}
+\label{app:curvature}
+Write $E=C_I-C$, $s_k=\lambda_k(C)+\epsilon$, and let $u_j$ be an orthonormal eigenbasis of $C$. Set $f(C)=\widehat\alpha_C$, $F_B(t)=\mathbb E_I f(C+tE)$ and
+$M_{jk}=\mathbb E_I[(u_j^\top E u_k)^2]$. The expectation acts on the squared entry. For $W$ with simple selected eigenvalues define
+$\gamma=\min_{k\in W,j\ne k}|\lambda_k(C)-\lambda_j(C)|$ and $\tau=\min_{k\in W}s_k$.
+
+\begin{proposition}[Local slope bias]\label{prop:curvature}
+If $\gamma,\tau>0$, then $F'_B(0)=0$ and the quadratic coefficient $F''_B(0)/2$ is given by Eq.~\eqref{eq:curv-main}. This coefficient has the form $a_B\mathcal A+b_B\mathcal B$ with the design coefficients of Eq.~\eqref{eq:design-dials} and two constants depending only on the checkpoint, shift and rank window. If $e=\|E\|_{\rm op}\le\min(\gamma/4,\tau/2)$ for every batch, then
+\begin{equation}
+ \left|F_B(1)-f(C)-\tfrac12 F''_B(0)\right|
+ \le \|w\|_1\,\mathbb E_I e^3
+ \left(\frac{16}{\gamma^2\tau}+\frac{8}{\gamma\tau^2}
+                  +\frac{8}{3\tau^3}\right).
+ \label{eq:curv-rem}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a single batch, differentiation of the normalized eigenvector equation for $C+tE$ gives, at $t=0$,
+\[
+ \lambda'_k=u_k^\top E u_k,\qquad
+ \lambda''_k=2\sum_{j\ne k}\frac{(u_j^\top E u_k)^2}{\lambda_k-\lambda_j}.
+\]
+These are the usual symmetric eigenvalue variations \citep{tao2012topics}. Simple selected eigenvalues suffice even when there are ties elsewhere. The population of subsets is finite, so derivatives commute with the expectation near zero. In $-\sum w_k\log(\lambda_k(t)+\epsilon)$ the first derivative has mean zero by $\mathbb E E=0$. Applying the second derivative of the logarithm gives Eq.~\eqref{eq:curv-main}. Apply the scalar form of Lemma~\ref{lem:exact-variance} to each $E\mapsto u_j^\top E u_k$ to obtain the two design coefficients.
+
+For the remainder, at an arbitrary $t\in[0,1]$ fix one selected eigenpair and let $g$ be its spectral separation there and $s$ its shifted value. Its reduced resolvent is $R=\sum_{j\ne k}u_ju_j^\top/(\lambda_k-\lambda_j)$, evaluated at $t$. Expanding the eigenvector with its inner product against the current $u_k$ fixed at one, the first two vector coefficients are $REu_k$ and $R(E-\lambda'_k\mathrm{Id})REu_k$. Taking their next inner product with $u_k^\top E$ gives
+$\lambda'''_k/6=u_k^\top E R E R E u_k-\lambda'_k u_k^\top E R^2 E u_k$. Hence $|\lambda'_k|\le e$, $|\lambda''_k|\le 2e^2/g$, and $|\lambda'''_k|\le12e^3/g^2$. Differentiating the log three times bounds its third derivative in absolute value by $e^3(12/(g^2s)+6/(g s^2)+2/s^3)$. Weyl's inequality gives $g\ge\gamma-2e\ge\gamma/2$, $s\ge\tau-e\ge\tau/2$. Summing with $|w_k|$, applying the third-order Taylor error factor $1/6$, and averaging proves Eq.~\eqref{eq:curv-rem}.
+\end{proof}
+
+\begin{corollary}[What two-size extrapolation cancels]\label{cor:two-size}
+Let $2\le B_1<B_2<S$, $q_i=1/B_i-1/S$ and $d_q=q_1-q_2$. Let $T_{12}$ be the intercept in Eq.~\eqref{eq:twosize} formed with the exact design means $F_{B_i}(1)$. Suppose the uniform perturbation condition of Proposition~\ref{prop:curvature} holds at both sizes, and denote the respective right sides of Eq.~\eqref{eq:curv-rem} by $\rho_i$. For the same checkpoint coefficient $\mathcal B$ as in the proposition,
+\begin{align}
+ b_{12}&=-\frac{2(S-B_1)(S-B_2)}
+ {S(S-3)(B_1-1)(B_2-1)},\label{eq:pair-remainder}\\
+ |T_{12}-f(C)-b_{12}\mathcal B|&\le(q_1\rho_2+q_2\rho_1)/d_q .
+\end{align}
+Thus the entire first state contribution to curvature cancels and the residual pair coefficient is known. The total bias can have either sign.
+\end{corollary}
+\begin{proof}
+At each size the proposition gives $F_B(1)=f(C)+a_B\mathcal A+b_B\mathcal B+R_B$, $|R_B|\le\rho_B$. Since $a_B=4S q_B/(S-1)$, the $\mathcal A$ terms cancel exactly. By Eq.~\eqref{eq:design-dials},
+$b_B/q_B=2S[(S-2)/(B-1)-1]/[(S-2)(S-3)]$. Subtract the two values and multiply by $q_1q_2/d_q$ to get $b_{12}$ in Eq.~\eqref{eq:pair-remainder}. The triangle inequality gives the remainder.
+\end{proof}
+\paragraph{Finite calibration replicates.}
+For a common $\epsilon>0$, $\mathbb E_I|f(C_I)-f(C)|^2\le\|w\|_2^2 V_B/\epsilon^2$, by the global logarithm bound in the proof of Theorem~\ref{thm:transfer}. With $m_i$ independent fresh subsets \emph{within} each size, put $\sigma_i=\|w\|_2\sqrt{V_{B_i}/m_i}/\epsilon$. Each sample mean has standard deviation at most $\sigma_i$. The root mean square distance of the empirical intercept from $f(C)+b_{12}\mathcal B$ is at most $[q_1(\rho_2+\sigma_2)+q_2(\rho_1+\sigma_1)]/d_q$ by the $L^2$ triangle inequality, allowing dependence across the two sizes. The archived means neither certify the separation condition nor recover the covariance of their sampling errors. Figure~\ref{fig:calibration} is evaluated against the known full-state reference.
+
+\paragraph{Bias cancellation can amplify Monte Carlo variance.}
+Let $v_i=\operatorname{Var}(\bar\alpha_{B_i})$ and
+$c_{12}=\operatorname{Cov}(\bar\alpha_{B_1},\bar\alpha_{B_2})$ under the actual
+calibration design. The empirical intercept in Eq.~\eqref{eq:twosize} obeys the exact identity
+\begin{equation}
+ \operatorname{Var}(\widetilde\alpha_{12})
+ =\frac{q_1^2v_2+q_2^2v_1-2q_1q_2c_{12}}{(q_1-q_2)^2}.
+ \label{eq:extrapolation-variance}
+\end{equation}
+This follows by expanding the variance of a linear combination; it makes no
+curvature approximation. Independent calibration at the two sizes sets $c_{12}=0$.
+When $S$ is large relative to the batches and $B_2=2B_1$, the weights approach
+$(-1,2)$. With equal mean-estimation variances $v$ and independent sizes, the
+intercept variance approaches $5v$, versus $v$ for the larger-batch mean.
+Closely spaced sizes can be still less stable. Common random subsets change the
+covariance term and must be recorded if used. The four archived size means
+do not recover their sampling variances or cross-size covariance, so the observed
+reduction in absolute error at one checkpoint is not an established reduction
+in expected squared estimation error.
+
+\paragraph{Interpreting the offset in terms of ranks.}
+If $d_k$ is the batch mean of the logged eigenvalue at rank $k$ minus the full-state log eigenvalue there, the empirical slope offset is $-\sum_{k\in W} w_k d_k$. Write $c=\sum_{w_k>0}w_k$, $G_{\rm early}=\exp[\sum_{w_k<0}(-w_k/c)d_k]$, and $G_{\rm late}=\exp[\sum_{w_k>0}(w_k/c)d_k]$. Then $\bar\alpha_B-\widehat\alpha_C=c\log(G_{\rm early}/G_{\rm late})$ exactly. For ranks 5--64, $c=0.626587$ and the split is between ranks 28 and 29. The four archived offsets correspond to early-to-late geometric distortion ratios $1.614$, $1.255$, $1.113$ and $1.049$ in order of increasing $B$. These ratios describe relative distortion across two groups of ordered eigenvalues. Individual changes and eigendirections cannot be recovered from the scalar exponent.

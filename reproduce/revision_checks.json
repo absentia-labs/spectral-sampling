@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "bibliography_entries": 40,
+  "unique_cited_entries": 40,
+  "referenced_figures": 5,
+  "all_cross_references_resolve": true,
+  "preserved_original_data_files": 6,
+  "seed_influence_matches": true,
+  "synthetic_covariance_variance_consistent": true,
+  "source_verification_scope": "See REVIEW_SCOPE.txt"
+}

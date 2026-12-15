@@ -1,0 +1,96 @@
+\section{Seed-Level Evidence and Cohort Accounting}
+\label{app:spectral-audit}
+
+\paragraph{Pairing, selection and uncertainty.}
+Each comparison uses seeds 11, 23, 37, 53 and 101 on one scaffold partition. We first calculate RMSE over the rows in a cohort for each checkpoint. We subtract the baseline seed's score from its regularized counterpart and then give each seed equal weight. For five differences $d_s$, the reported interval is $\bar d\pm t_{.975,4}\,s_d/\sqrt{5}$, with sample standard deviation $s_d$. Its coverage requires independent training-seed differences with a sufficiently well approximated normal distribution. Five pairs offer little opportunity to assess that assumption. Because seed 53 also informed calibration and regularization-strength selection, the five-pair interval is a nominal descriptive summary: its 95\% coverage is not established after this reuse. Under a prespecified procedure with independent seeds, this calculation would quantify uncertainty in the mean paired difference due to training randomness at fixed data. It leaves uncertainty about drawing new scaffolds, targets, or partitions unmeasured. On the primary test the two-sided paired $t$ test gives $p=0.1025$ and the exact two-sided sign test gives $p=0.375$. Primary, strict, and all-row results overlap, and several geometry summaries use the same eigenvalues. Intervals for secondary summaries are descriptive and unadjusted.
+
+\begin{table}[ht]
+\caption{Global spectra and locked-test prediction for every training seed. The numbers are calculated from the six-decimal per-seed tables. The exponents use all training states. All error changes are regularized minus baseline in pChEMBL units. Outside refers to all rows outside the primary cohort.}
+\label{tab:seed-spectra-error}
+\centering\small
+\begin{tabular}{@{}r rr rrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Exponent, ranks 5--64}&\multicolumn{4}{c}{$\Delta$ test RMSE}\\
+Seed & Base & Reg. & Primary & Strict & All & Outside\\
+\midrule
+11  &1.5121&1.4233&$-.00907$&$-.00803$&$+.00024$&$+.01334$\\
+23  &1.4819&1.4253&$-.01102$&$-.01048$&$+.00175$&$+.01995$\\
+37  &1.3433&1.4141&$-.00039$&$+.00452$&$-.00086$&$-.00154$\\
+53  &1.4376&1.4058&$-.00558$&$-.00464$&$-.00422$&$-.00227$\\
+101 &1.4888&1.4294&$+.00111$&$-.00507$&$+.01227$&$+.02832$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Geometry and the calibration run.}
+Across the five seeds the mean change in leading variance share is $-0.01872$ (paired interval $[-0.02732,-0.01012]$), and the change in mid-rank fit $R^2$ is $+0.00944$ ($[0.00362,0.01526]$). The mean exponent shift of $-0.03316$ has a wider interval $[-0.10955,0.04322]$. The 85.8\% contraction concerns the observed \emph{standard deviation} of the exponent, a distinct quantity. Seed 53 contributed to calibration and weight exploration. As a retrospective sensitivity check, its exclusion leaves an exponent SD of 0.07657 for the baseline and 0.00646 with regularization, a 91.6\% reduction among the four remaining pairs. Their mean test RMSE differences are $-0.00484$ on primary and $+0.00335$ over all rows. These four runs still share the dataset and all model-design choices. Omitting seed 53 is a sensitivity analysis, not an independent confirmation of the selected procedure.
+
+\paragraph{Influence of each paired seed.}
+Table~\ref{tab:seed-influence} extends the calibration-seed check to every
+single-seed omission, using the same frozen six-decimal records. The
+primary mean change remains negative in all five omissions, ranging from
+$-0.00651$ to $-0.00348$. The all-row mean changes sign when seed 101 is
+omitted, from $+0.00183$ over five pairs to $-0.00077$ over the other four.
+Thus the primary mean's sign is not determined by one seed, whereas the
+all-row mean is sensitive to a single run. These overlapping subsets
+are an influence diagnostic; they are not five independent experiments,
+new significance tests, or a reason to discard seed 101. The five-pair
+interval and the unfavorable full-test point estimate remain the primary
+reported comparison.
+
+\begin{table}[ht]
+\caption{Retrospective single-seed omission. Every row averages the four
+remaining paired RMSE differences, in pChEMBL units; negative favors
+regularization. The original five-pair comparison is retained.}
+\label{tab:seed-influence}
+\centering\small
+\input{seed_influence_rows}
+\end{table}
+
+\paragraph{Exact disjoint-cohort reconstruction.}
+For arm $a$ and seed $s$, write $r_{as,C}$ for RMSE on cohort $C$. Let $A$ denote all test rows, $P$ the primary subset and $O=A\setminus P$. Since the same predictions contribute to all eligible summaries,
+\begin{equation}
+ r_{as,O}^2 =
+ \frac{|A|\,r_{as,A}^2-|P|\,r_{as,P}^2}{|A|-|P|}.
+ \label{eq:results-complement}
+\end{equation}
+We apply Eq.~\eqref{eq:results-complement} within each arm and seed before taking square roots, differences, and seed averages. Propagating the six-decimal rounding of the two input RMSEs gives $[0.011554,0.011563]$ for the mean outside-primary RMSE increase. This interval accounts only for input rounding. The paired-seed 95\% interval for the same increase is $[-0.00507,0.02818]$.
+
+\paragraph{Sensitivity to cohort composition.}
+For $C\in\{P,O,A\}$ define $\delta_C=\frac{1}{5}\sum_s(r_{\mathrm{reg},s,C}^2-r_{\mathrm{base},s,C}^2)$. If the primary row fraction is $w$ and the observed within-group errors are held fixed, the mean test MSE difference is $w\delta_P+(1-w)\delta_O$. Here $\delta_P=-0.008954$, $\delta_O=+0.023581$, and $w=6398/10362=0.61745$. The weighted difference is $+0.003492$. The two mean MSEs would coincide at $w=\delta_O/(\delta_O-\delta_P)=0.7248$. This reweighting identity describes how the observed summary depends on cohort composition. Generalization to new data would require within-group errors to remain stable.
+
+\paragraph{Secondary locked metrics.}
+The freeze also listed mean absolute error (MAE), Pearson correlation, Spearman rank correlation and predictive $R_y^2=1-\mathrm{SSE}/\mathrm{SST}$. Table~\ref{tab:secondary-stats} gives all four on all three nested cohorts, averaged after computing the metric within each checkpoint. MAE and RMSE have pChEMBL units. The three remaining columns are dimensionless. Predictive $R_y^2$ refers to potency labels and predictions, whereas the $R^2$ in the spectral analysis measures the fit of a log-rank line. All-row MAE is essentially equal across arms despite the higher all-row RMSE, which gives more weight to large residuals.
+
+\begin{table}[ht]
+\centering
+\caption{Secondary outcomes on the frozen test panel. Each entry is a mean over the same five seeds.}
+\label{tab:secondary-stats}
+\input{secondary_rows}
+\end{table}
+
+\paragraph{Reproduction boundary.}
+The supplement includes the four original CSVs containing validation, global-spectral and test summaries, a check against the archived test statistics, and code producing the seed figure and the retrospective calculations. Seed-level test RMSEs are rounded to six decimals. The molecular predictions, test row identifiers, split keys and ten model weights for this comparison are absent from these records. Recomputing seed statistics is possible from the release. Reproducing scores from individual predictions, or estimating uncertainty by sampling held-out scaffolds, requires the underlying files.
+
+\subsection{An Affine Decomposition of Locked Potency Error}
+\label{app:potency-affine}
+\input{potency_math}
+For the empirical distribution over the $n$ rows of a given cohort, all variances use divisor $n$. Each of our recorded models has nonconstant predictions and the labels are nonconstant. Orthogonal projection of $y$ onto the span of $1$ and $p$ gives $p^*=\bar y+(rs_y/s_p)(p-\bar p)$. The squared norm of $y-p^*$ divided by $n$ is $s_y^2(1-r^2)$, since $\operatorname{Cov}(p,y)=rs_ps_y$. The coefficient on the constant term in $p-p^*$ is $\bar p-\bar y$, and the centered part has variance $(s_p-rs_y)^2$. Orthogonality of $y-p^*$ and $p-p^*$ yields Eq.~\eqref{eq:potency-affine}. The projection is a device for analyzing the errors of the fixed predictors. It uses the labels of the cohort being described. It supplies no independently validated recalibrated predictor.
+
+\begin{table}[ht]
+\centering\small
+\caption{Mean paired change (regularized minus baseline) in the two components of locked MSE, in squared pChEMBL. Components are computed within each seed and summed before rounding. The final column counts paired seeds with a lower best affine residual.}
+\label{tab:potency-affine}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test cohort & Best affine residual & Level and scale & Total MSE & Seeds with lower residual\\
+\midrule
+Primary & $-0.010533$ & $+0.001579$ & $-0.008954$ & 5/5\\
+Strict & $-0.010355$ & $+0.001958$ & $-0.008396$ & 4/5\\
+All rows & $+0.000317$ & $+0.003175$ & $+0.003492$ & 3/5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reconstruction from rounded archived metrics.}
+For predictive $R_y^2=1-\mathrm{MSE}/s_y^2$, each recorded $(\mathrm{RMSE},R_y^2)$ fixes an interval for the same $s_y^2$ on that cohort. If $(x,z)$ are the stored RMSE and predictive $R_y^2$ and $h=0.5\times10^{-6}$, that interval is $[(x-h)^2/(1-z+h), (x+h)^2/(1-z-h)]$. All denominators in these records are positive. We intersect the intervals across the ten fixed models and use the midpoint. For the primary cohort the intersection is $[1.51936737,1.51936968]$. Combining its endpoints with the rounding bounds on all stored positive Pearson correlations places the primary paired change in best affine residual in $[-0.010535,-0.010530]$, and the corresponding change in level-and-scale penalty in $[0.001574,0.001583]$ after outward rounding. These bounds quantify storage precision only. The wider paired-seed sampling intervals in Table~\ref{tab:spectral-cohorts} address a different source of uncertainty. The archived metrics identify the sum of the level and scale terms, with neither term individually recoverable.

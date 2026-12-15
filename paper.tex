@@ -1,0 +1,141 @@
+\ifdefined\pdftexversion\pdfoutput=1\fi % arXiv: compile with pdfLaTeX (figures are PDF)
+% !TeX program = pdflatex
+% !TeX root = paper.tex
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,array}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{algorithm,algorithmic}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[preprint]{icml2027}
+% The preprint footer carries a date. \today would make the same sources build a
+% different PDF tomorrow, which clean_rebuild_check.py compares and
+% MANIFEST_SHA256.json pins, so the date is a constant here. Bump it when a new
+% version is posted; nothing else needs to move.
+\newcommand{\preprintdate}{15 December 2026}
+\makeatletter
+\renewcommand{\ICML@preprint}{\textit{Preprint. \preprintdate.}}
+\makeatother
+% The style sets the PDF Subject to the ICML 2027 proceedings for every option.
+% This paper does not appear in those proceedings, and the field is one indexers
+% read, so it is overridden here.
+\hypersetup{pdfsubject={Preprint}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\icmltitlerunning{Sampling-Aware Spectral Regularization}
+\begin{document}
+\twocolumn[
+\icmltitle{Sampling-Aware Spectral Regularization: Theory and a Molecular Case Study}
+\begin{icmlauthorlist}
+\icmlauthor{Fariborz Taherkhani}{abs}
+\icmlauthor{Rohola Zandie}{abs}
+\icmlauthor{Farhan Khodaee}{abs}
+\end{icmlauthorlist}
+\vskip 0.07in
+{\centering\small Code and data:
+\href{https://github.com/absentia-labs/prigogine-llm/tree/fariborz/spectral-sampling-paper}%
+{\texttt{github.com/absentia-labs/prigogine-llm}},
+branch \texttt{fariborz/spectral-sampling-paper}\par}
+\icmlaffiliation{abs}{Absentia Labs}
+\icmlcorrespondingauthor{Fariborz Taherkhani}{fariborztaherkhani@gmail.com}
+\icmlkeywords{molecular representation learning, spectral regularization, covariance estimation, potency prediction}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Spectral regularizers act on minibatches, but their intended target may be the covariance of an entire molecular library. Repeated activity measurements create unequal state inclusion probabilities, and even an unbiased covariance estimate can yield a biased spectral slope. We specialize finite-population covariance analysis to derive an exact sampling variance and sufficient bounds for log-rank slopes and losses, and construct populations with identical covariance but opposite slope biases. A local curvature expansion identifies the term canceled by two-size extrapolation; at one molecular checkpoint, this retrospective diagnostic reduces absolute slope discrepancy from 0.0300 to 0.0060. In a potency regressor with separate activity-row and uniform-state streams, five paired runs reduce the full-state exponent's standard deviation from 0.0668 to 0.0095, while primary scaffold-held-out RMSE changes from 0.9003 to 0.8953 (nominal paired 95\% interval for the change: $[-0.0116,0.0016]$) and all-row RMSE increases by 0.0018. These results support geometric control on one molecular split; they do not establish a predictive benefit or a training guarantee from the fixed-checkpoint theory.
+\end{abstract}
+
+\section{Introduction}
+A molecule measured against twelve protein targets contributes twelve supervised examples but may contribute only one molecular state to a representation library. This distinction matters when training a predictor together with a spectral regularizer. An activity loss averages over measurements; a library-level covariance averages over states. Deduplicating the states in an activity batch does not reconcile these populations, because frequently measured states remain more likely to enter the batch.
+
+Power-law regularizers encourage ordered covariance eigenvalues to decay at a prescribed rate \citep{nassar2020robustness}; related diagnostics assess learned representations \citep{agrawal2022alphareq,garrido2023rankme}. Applying such a regularizer raises two separate questions: which population does the sampler represent, and how accurately does the batch statistic estimate that population's spectrum? Uniform state sampling addresses the first question at a fixed checkpoint. It does not answer the second: eigendecomposition, ordering and logarithms are nonlinear. A prescribed exponent is therefore incomplete without a population, rank window, numerical shift and sampling design.
+
+We study this distinction for a fixed finite library, then evaluate its implications in a molecular potency regressor. Our contributions are:
+\begin{itemize}
+\item \textbf{A finite-population error analysis.} We specialize classical covariance projection to obtain an exact design variance, a window-specific slope and loss bound, and a sufficient batch-size criterion. These are estimation results for frozen representations.
+\item \textbf{A characterization of nonlinear bias.} Equal population covariances can produce opposite expected slope errors. A signed curvature expansion explains which component two-size extrapolation cancels and which remains.
+\item \textbf{An empirical separation of geometry and prediction.} A two-stream implementation substantially reduces variation in the trained spectrum across five paired seeds. Its small primary-test improvement is uncertain, and the all-row point estimate is unfavorable.
+\end{itemize}
+
+The molecular comparison tests the complete spectral intervention against its zero-weight counterpart. It does not isolate a sampler effect: an earlier row-sampled pilot also used a different batch size, target and penalty strength. The theoretical analysis explains what a sampled spectrum can estimate; held-out labels separately determine whether controlling that spectrum helps prediction.
+
+\input{theory}
+\input{architecture}
+
+\section{Empirical Evaluation}
+\label{sec:spectral-results}
+\input{calibration}
+\input{results}
+\input{related}
+
+\section{Discussion and Limitations}
+\paragraph{What is controlled.}
+Uniform state sampling defines a clear finite-library covariance target. The remaining nonlinear error depends on how states support the eigendirections, not only on the covariance itself. The opposite-bias construction and checkpoint-dependent calibration offsets make a universal slope correction untenable. In practice, the population, shift and fitting window should be reported together, and batch diagnostics should be checked against full-state spectra at frozen checkpoints.
+
+\paragraph{What is established empirically.}
+The intervention makes the fitted spectrum straighter and more consistent across the observed runs. Effective rank remains nearly unchanged, and predictive error depends on the evaluated cohort. A target exponent of 1.47 is a calibration choice, not an established optimum for potency. The retrospective loss decomposition identifies how the measured geometry changed; it does not identify which loss component caused a predictive change.
+
+\paragraph{Limits of the evidence.}
+The study uses one library, one scaffold partition, one backbone and one rank window. Seed 53 informed target calibration and strength selection and is included among the five reported pairs. The intervals describe seed variation on this fixed split, with nominal coverage unestablished after that reuse. The bound has not been evaluated on the molecular checkpoints and is conservative in the synthetic study. It applies to fresh subsets of a fixed state array, whereas online training updates the encoder between permutation blocks. The release reproduces aggregate analyses but lacks the inputs needed to rerun neural training or reconstruct the main test scores from individual predictions.
+
+The most informative follow-up is a prospectively locked comparison of zero penalty, free-slope residual $Q$, slope mismatch $v_x(a-\widehat\alpha)^2$, and their sum on additional scaffold or temporal splits. Separate sampler comparisons should match batch size and tuning budget. Retaining state arrays and paired predictions would enable molecular validation of the error bound and uncertainty estimates across scaffolds (Appendix~\ref{app:design}).
+
+\section{Conclusion}
+A uniform covariance estimator need not give an unbiased spectral slope. Finite-population variance and window-specific perturbation analysis provide sufficient estimation bounds, while state-support constructions show why the direction of slope bias cannot be inferred from covariance alone. The molecular case study demonstrates control of the fitted spectrum across five runs. Its mixed held-out prediction results leave the practical value of that control unresolved.
+
+\section*{Impact Statement}
+This work evaluates internal representations used for molecular potency prediction. The main practical implication is methodological. A model comparison can favor different methods when the supported targets and the less well-supported targets receive different weights. Deployment in a specific chemical series would require direct predictive validation on that series.
+
+\section*{Code and Data Availability}
+The source of this paper, the locked per-seed records every reported number is
+derived from, and the full verification suite are available at
+\url{https://github.com/absentia-labs/prigogine-llm/tree/fariborz/spectral-sampling-paper},
+released under CC BY 4.0 except for the bundled \LaTeX{} styles, which keep
+their own terms. The activity measurements are ChEMBL37
+\citep{zdrazil2024chembl,chembl37} and the conformers are the released ChEMBL3D
+deposit \citep{chembl3d}; the backbone is the published Uni-Mol2 model
+\citep{ji2024unimol}. What this release does \emph{not} contain is stated
+precisely in the reproducibility paragraphs of
+Appendices~\ref{arch:appendix} and~\ref{app:spectral-audit}: the indexed
+regression table, the conformer caches, the split identifiers, the ten trained
+checkpoints and the row-level test predictions are not redistributed, so the
+neural training and the scoring of individual predictions cannot be replayed
+from this package.
+
+\section*{Reproducibility Statement}
+Every figure and every derived table in this paper is written by a script in
+\texttt{reproduce/} from the six locked CSVs in \texttt{reproduce/data/}, whose
+digests are pinned in \texttt{DATA\_SHA256.json} against the archive they came
+from. \texttt{check\_math.py}, \texttt{verify\_finite\_spectrum.py} and
+\texttt{verify\_batch\_planning.py} check the identities, the exact design
+variance, the curvature remainder and the batch-planning certificate against
+exhaustive small-population enumeration; \texttt{audit\_spectral\_results.py},
+\texttt{archived\_math\_analysis.py} and \texttt{seed\_influence.py} re-derive
+the reported per-seed and cohort statistics from those CSVs;
+\texttt{audit\_prose\_numbers.py} re-derives the numerals printed in the prose
+from the same records, and \texttt{check\_revision.py} checks that the delivered
+source is complete and self-consistent.
+\texttt{build\_package\_manifest.py} is the single definition of the delivered
+set and pins a digest for every file in it, and
+\texttt{clean\_rebuild\_check.py} rebuilds this document from those files alone
+in an empty directory; with the build date pinned, the result is byte-identical
+to the delivered PDF, as is a build from the arXiv tarball.
+\texttt{VALIDATION.json} records the result of each. The numerical scope these checks do and do not cover is stated
+in \texttt{REVIEW\_SCOPE.txt}.
+
+\bibliography{related}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{theory_appendix}
+\input{architecture_appendix}
+\input{results_appendix}
+\input{synthetic_appendix}
+\input{literature_appendix}
+\input{design_appendix}
+\end{document}

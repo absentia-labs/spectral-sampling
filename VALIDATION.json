@@ -1,0 +1,60 @@
+{
+  "what": "Every check in reproduce/, run in order by run_all_checks.py.",
+  "checks": [
+    {
+      "script": "check_math.py",
+      "exit_code": 0
+    },
+    {
+      "script": "verify_finite_spectrum.py",
+      "exit_code": 0
+    },
+    {
+      "script": "verify_batch_planning.py",
+      "exit_code": 0
+    },
+    {
+      "script": "audit_spectral_results.py",
+      "exit_code": 0
+    },
+    {
+      "script": "archived_math_analysis.py",
+      "exit_code": 0
+    },
+    {
+      "script": "seed_influence.py",
+      "exit_code": 0
+    },
+    {
+      "script": "synthetic_sampling_study.py",
+      "exit_code": 0
+    },
+    {
+      "script": "check_revision.py",
+      "exit_code": 0
+    },
+    {
+      "script": "audit_prose_numbers.py",
+      "exit_code": 0
+    },
+    {
+      "script": "build_package_manifest.py",
+      "exit_code": 0,
+      "arguments": [
+        "--check"
+      ]
+    },
+    {
+      "script": "clean_rebuild_check.py",
+      "exit_code": 0
+    }
+  ],
+  "all_checks_passed": true,
+  "python": "3.10.19",
+  "library_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.8"
+  },
+  "scope": "Aggregate reanalysis, exact small-population enumeration and synthetic sampling; no neural retraining. See REVIEW_SCOPE.txt."
+}
