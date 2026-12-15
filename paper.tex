@@ -28,7 +28,7 @@
 \icmltitlerunning{Sampling-Aware Spectral Regularization}
 \begin{document}
 \twocolumn[
-\icmltitle{Sampling-Aware Spectral Regularization: Theory and a Molecular Case Study}
+\icmltitle{Unbiased Covariance, Biased Spectrum:\texorpdfstring{\\}{ }Sampling in Spectral Regularization}
 \begin{icmlauthorlist}
 \icmlauthor{Fariborz Taherkhani}{abs}
 \icmlauthor{Rohola Zandie}{abs}
@@ -85,7 +85,7 @@ The study uses one library, one scaffold partition, one backbone and one rank wi
 The most informative follow-up is a prospectively locked comparison of zero penalty, free-slope residual $Q$, slope mismatch $v_x(a-\widehat\alpha)^2$, and their sum on additional scaffold or temporal splits. Separate sampler comparisons should match batch size and tuning budget. Retaining state arrays and paired predictions would enable molecular validation of the error bound and uncertainty estimates across scaffolds (Appendix~\ref{app:design}).
 
 \section{Conclusion}
-A uniform covariance estimator need not give an unbiased spectral slope. Finite-population variance and window-specific perturbation analysis provide sufficient estimation bounds, while state-support constructions show why the direction of slope bias cannot be inferred from covariance alone. The molecular case study demonstrates control of the fitted spectrum across five runs. Its mixed held-out prediction results leave the practical value of that control unresolved.
+A uniform covariance estimator need not give an unbiased spectral slope. Finite-population variance and window-specific perturbation analysis provide sufficient estimation bounds, while state-support constructions show why the direction of slope bias cannot be inferred from covariance alone. The molecular experiments demonstrate control of the fitted spectrum across five runs. Its mixed held-out prediction results leave the practical value of that control unresolved.
 
 \section*{Impact Statement}
 This work evaluates internal representations used for molecular potency prediction. The main practical implication is methodological. A model comparison can favor different methods when the supported targets and the less well-supported targets receive different weights. Deployment in a specific chemical series would require direct predictive validation on that series.

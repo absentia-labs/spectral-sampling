@@ -1,4 +1,4 @@
-# Sampling-Aware Spectral Regularization: Theory and a Molecular Case Study
+# Unbiased Covariance, Biased Spectrum: Sampling in Spectral Regularization
 
 Source, evidence records and verification scripts for the preprint. Read
 `paper.pdf`; everything else here exists so its numbers can be rechecked.
