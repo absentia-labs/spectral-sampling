@@ -34,6 +34,10 @@
       "exit_code": 0
     },
     {
+      "script": "check_styles.py",
+      "exit_code": 0
+    },
+    {
       "script": "audit_prose_numbers.py",
       "exit_code": 0
     },

@@ -20,13 +20,16 @@ material; this file is that marking.
 | `fancyhdr.sty` | © 1994–2025 Pieter van Oostrum, under the LaTeX Project Public License, version 1.3 or later. |
 
 Each file carries its own notice in its header; those headers are the authority,
-not this table. The copies here came with the archive this revision started
-from. `icml2027.sty` declares a version date later than the review that produced
-this package, and the official kit was not retrievable while it was assembled,
-so these copies are **not** certified against the official ICML 2027 kit. The
-paper is a preprint and does not appear in those proceedings; the style is kept
-because the document was written against it. Anyone preparing an actual ICML
-submission should take the style from the official kit and rebuild.
+not this table. All five are **byte-identical to the official ICML 2027 author
+kit**: `ICML2027_STYLE_DIGESTS.json` records the kit's digest for each, and
+`reproduce/check_styles.py` re-checks them offline, or re-downloads the kit with
+`--download`. The future-looking version date in `icml2027.sty` is simply how
+ICML dates that file; it is the official one.
+
+The paper is a preprint and does not appear in those proceedings; the style is
+kept because the document was written against it. The kit may still be revised
+before any deadline, so re-run `check_styles.py --download` before submitting to
+ICML itself.
 
 ## Upstream data and models
 

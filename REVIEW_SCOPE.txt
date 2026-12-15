@@ -31,6 +31,15 @@ Verified every citation resolves, corrected seven bibliography entries against
 publisher records and added the ChEMBL3D conformer deposit, whose metadata came
 from the DataCite record for its DOI.
 
+Certified the bundled ICML 2027 style files against the official author kit.
+All five are byte-identical to the kit downloaded from media.icml.cc on
+2026-12-15; ICML2027_STYLE_DIGESTS.json records the kit's digest for each and
+check_styles.py re-checks them, offline or against a fresh download. The same
+five digests were recorded independently on 2026-12-05 for the companion paper.
+This closes what earlier revisions of this file carried as an open task. The
+archive's own digest is not the evidence and has moved once without any style
+file changing, which is why the record pins the five files rather than the zip.
+
 Pinned the delivered set: MANIFEST_SHA256.json carries a digest per file,
 BUILD_VERIFICATION.json records the PDF's digest, page count and the page each
 part begins on, and both are derived from one definition of the set by
@@ -59,10 +68,6 @@ behaviour on constructed populations, not evidence about molecular data.
 
 Open author tasks, none of which the delivered checks can close:
 
-- The bundled ICML 2027 style files are not certified. icml2027.sty declares a
-  version date later than this package and the official kit was not retrievable
-  while it was assembled. NOTICE.md records this. Rebuild against the official
-  kit before any ICML submission.
 - The experiment repository holds the frozen trainer but no launch script for
   the M20 runs, so the paper's settings are documented by the experiment log
   rather than by a committed invocation. Several argparse defaults in the
@@ -83,3 +88,5 @@ Targeted external checks:
 - Garrido et al. (2023), official PMLR record and bibliographic metadata:
   https://proceedings.mlr.press/v202/garrido23a.html
 - ChEMBL3D conformer deposit, DataCite metadata for 10.1184/R1/31428449.
+- ICML 2027 author kit, downloaded and byte-compared against the five bundled
+  style files: https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip

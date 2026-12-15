@@ -42,6 +42,7 @@ costs.
 | `LICENSE`, `NOTICE.md` | CC BY 4.0, and the material it does not cover |
 | `REVIEW_SCOPE.txt` | what the checks cover, what they do not, and the open author tasks |
 | `ARXIV_SUBMISSION.md` | every arXiv form field, the category and licence decisions, and the pre-flight checks |
+| `ICML2027_STYLE_DIGESTS.json` | the official ICML 2027 kit's digest for each bundled style file |
 
 `paper.pdf` is 25 pages: the main text ends on page 8, the statements and the
 references both begin on page 8, and the appendices begin on page 12.
@@ -96,13 +97,18 @@ SOURCE_DATE_EPOCH=$(date -u -d '15 December 2026' +%s) \
   tectonic -X compile --keep-logs --keep-intermediates paper.tex
 ```
 
-The bundled ICML 2027 style files came with the archive this package was built
-from and are **not** certified against the official kit: `icml2027.sty` declares
-a version date later than this package, and the official kit was not retrievable
-while it was assembled. The paper is a preprint and does not appear in those
-proceedings; the style is kept because the document was written against it.
-`NOTICE.md` records this, and anyone preparing an actual ICML submission should
-take the style from the official kit and rebuild.
+The bundled ICML 2027 style files are byte-identical to the official author
+kit. `ICML2027_STYLE_DIGESTS.json` records the kit's digest for each of the five,
+and `reproduce/check_styles.py` re-checks them — offline against that record, or
+against a fresh download with `--download`. Note that the archive's own digest is
+not the evidence and has already moved once without any style file changing: the
+kit was repacked on 2026-12-09, gaining a `.DS_Store`. The five file digests are
+what the check compares.
+
+The paper is a preprint and does not appear in those proceedings; the style is
+kept because the document was written against it. The kit may be revised before
+any deadline, so re-run `check_styles.py --download` before submitting to ICML
+itself.
 
 ## arXiv
 
@@ -155,6 +161,7 @@ python3 reproduce/archived_math_analysis.py     # the two-size extrapolation and
 python3 reproduce/seed_influence.py             # per-seed statistics and the appendix rows
 python3 reproduce/synthetic_sampling_study.py   # identical covariance, opposite slope bias
 python3 reproduce/check_revision.py             # citations resolve, cross-references close, CSVs intact
+python3 reproduce/check_styles.py               # bundled styles against the official ICML 2027 kit
 python3 reproduce/audit_prose_numbers.py        # every number in the prose
 python3 reproduce/build_package_manifest.py --check   # the two records still describe this tree
 python3 reproduce/clean_rebuild_check.py        # the delivered files rebuild the delivered PDF

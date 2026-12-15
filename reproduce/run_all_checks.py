@@ -24,6 +24,9 @@ CHECKS = [
     ("seed_influence.py", []),
     ("synthetic_sampling_study.py", []),
     ("check_revision.py", []),
+    # Offline, against ICML2027_STYLE_DIGESTS.json. --download re-fetches the
+    # kit, and is for before an ICML submission, not for the routine suite.
+    ("check_styles.py", []),
     ("audit_prose_numbers.py", []),
     ("build_package_manifest.py", ["--check"]),
     ("clean_rebuild_check.py", []),

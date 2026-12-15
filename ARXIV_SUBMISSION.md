@@ -246,6 +246,14 @@ Each was checked against the rule on arXiv's page, not from memory.
 | `anc/` holds no `.tex` | *"TeX files should not be included in the ancillary file directory"* | pass — 40 records, 0 `.tex` |
 | Appendix after references | no arXiv rule against it; the known `ps2pdf` pdfmarks failure is DVI-path only | pass — not on the pdflatex path |
 
+**The bundled styles are certified.** `ICML2027_STYLE_DIGESTS.json` records the
+official ICML 2027 kit's digest for each of the five, downloaded 2026-12-15, and
+`reproduce/check_styles.py` re-checks them — all five are byte-identical to the
+kit. So the usual "verify the style against the official kit before submitting"
+caveat does not apply here. It is irrelevant to arXiv either way, which neither
+knows nor cares which conference style a preprint uses; it matters only if this
+is later submitted to ICML itself.
+
 Figures are five PDFs totalling 112 kB, the largest 27 kB gzipped -- inside
 arXiv's guidance that *"almost all figures can easily be reduced to less than
 50kB each (gzipped)"*, and far below the 34-megapixel image warning introduced in

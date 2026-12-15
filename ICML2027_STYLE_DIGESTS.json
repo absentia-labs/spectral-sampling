@@ -1,0 +1,21 @@
+{
+  "what": "SHA-256 of the five bundled style files as shipped in the official ICML 2027 author kit, so the delivered copies can be checked without the network.",
+  "page": "https://icml.cc/Conferences/2027/AuthorInstructions",
+  "kit_url": "https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip",
+  "files": {
+    "algorithm.sty": "93fd0eb31c112eb405833db8f1d7f5d238c7e691b1c05680d7276e68f36d564a",
+    "algorithmic.sty": "48d18794a5d97c0479a588cc2eac0917992feb9da83acc4631b8f55757d80f9b",
+    "fancyhdr.sty": "9130c52f91087abc6d223164ffa587e207e3257fcbcd069ef09ecb5391043f14",
+    "icml2027.bst": "0ec3d5eb9b02efb7e0b44a32f3775882f42a743d0bdc618f34e6936309b98764",
+    "icml2027.sty": "3a61b88dc041e0f1db75cd8ff0a8e5396979cfb88cbde684333eb1a0ae585e30"
+  },
+  "downloaded": "2026-12-15",
+  "checked_against_delivered_copies": "2026-12-15, all five identical",
+  "archive_as_downloaded": {
+    "bytes": 44101,
+    "sha256": "d0160e57f2814c65bbe5cf6ac2acfb001e4a3abc0b3061f16e00c5ce76823905"
+  },
+  "archive_digest_is_not_the_evidence": "The five file digests above are. The archive's own digest moves without its contents changing: this download differs from the one recorded on 2026-12-05 for the companion paper (52384a2a4f32e562755e44ced55a58f857f8706425f2f04904190f613531801e, 228248 bytes) because the zip was repacked, and it now carries a .DS_Store dated 2026-12-09 and __MACOSX entries. All five style files are byte-identical across both downloads, and their own timestamps inside the archive (2025-11-07, and 2026-10-30 for icml2027.sty and example_paper.tex) did not move.",
+  "independently_confirmed": "These five digests agree with data/ICML2027_STYLE_DIGESTS.json on branch fariborz/relational-guidance-paper, recorded from a separate download on 2026-12-05.",
+  "not_covered": "The kit may be revised before the deadline. Re-download it and re-run reproduce/check_styles.py before submitting anything to ICML. This record certifies the bytes, not that ICML 2027 is the right venue or that the style is current policy."
+}
